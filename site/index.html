@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFRARED: the most searched sneakers on Google</title>
+<meta name="description" content="See which sneakers, models, collaborators and brands people are Googling most, worldwide or in your city. Free.">
+<meta name="theme-color" content="#ff3b47">
+<meta property="og:title" content="INFRARED">
+<meta property="og:description" content="The most searched sneakers on Google, from the whole world down to your city.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23ff3b47'/><path d='M12 5h8v22h-8z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="cover" class="cover" hidden>
+  <h1 aria-label="INFRARED"><svg viewBox="0 0 1000 172" aria-hidden="true"><text x="-4" y="168" textLength="1006" lengthAdjust="spacingAndGlyphs">INFRARED</text></svg></h1>
+  <div class="pitch">
+    <p class="big">The sneakers the world is Googling, ranked.</p>
+    <div>
+      <p>Look up the most searched SKUs, models, collaborators and brands for today, this week, this month or the past year. Start with the whole world, or type in your own city.</p>
+      <p>Free, with no sign-up. The numbers come from Google Trends.</p>
+    </div>
+  </div>
+  <form class="where" id="coverForm">
+    <label for="coverPlace">Where?</label>
+    <div class="combo"><input id="coverPlace" placeholder="Any city, state or country" autocomplete="off"></div>
+    <button>See the charts</button>
+  </form>
+  <div class="leaders" id="leaders"></div>
+</div>
+
+<div id="tool" hidden>
+  <header>
+    <div class="strip">
+      <a href="#" class="mark">INFRARED</a>
+      <p id="updated" role="status"></p>
+    </div>
+    <nav id="kinds" aria-label="What to rank"></nav>
+    <div class="ask">
+      <div id="ranges" role="group" aria-label="Time period"></div>
+      <select id="month" aria-label="Past month"></select>
+      <div class="combo"><input id="place" aria-label="Place: city, state, province, country or worldwide" placeholder="Type any city, state or country" autocomplete="off"></div>
+    </div>
+  </header>
+
+  <main>
+    <p class="note" id="note" role="status"></p>
+    <div class="title"><h2 id="headline"></h2>
+      <div class="tools"><input id="find" type="search" aria-label="Find in this chart" placeholder="Find in this chart"><button id="csv">Download CSV</button></div></div>
+    <div class="board">
+      <section aria-labelledby="headline">
+        <ol id="list"></ol>
+        <p id="empty" hidden></p>
+        <button id="more" hidden></button>
+      </section>
+      <aside>
+        <section><h3>Worldwide trend</h3><p class="sub" id="trendSub"></p><div id="legend"></div><div id="chart"></div></section>
+        <section id="detail"></section>
+      </aside>
+    </div>
+
+    <section class="hot" aria-labelledby="hotTitle">
+      <div class="title"><h2 id="hotTitle">Heating up</h2><p id="hotSub"></p></div>
+      <ol id="rising"></ol>
+    </section>
+
+    <section aria-labelledby="mapTitle">
+      <div class="title"><h2 id="mapTitle">Number one, country by country</h2><p id="mapSub"></p></div>
+      <div class="scroll"><table id="countries"><thead><tr><th>Country</th><th>SKU</th><th>Model</th><th>Collaborator</th><th>Brand</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+
+  <footer>
+    <h2>How it works</h2>
+    <div class="cols">
+      <p><strong>Scores are relative.</strong> The most searched item in a chart scores 100. An item at 50 gets about half as many searches. Google doesn't publish exact counts for free.</p>
+      <p><strong>One shoe, one entry.</strong> People type the same shoe many ways. We pool those wordings, nicknames and the style code itself, so each shoe is counted once. Searches rarely name an exact pair, so a nickname's searches go to its current SKU.</p>
+      <p><strong>Collaborators are checked.</strong> Each one has a sneaker collaboration reported by the sneaker press, linked on their entry. Athletes and people who only model or endorse shoes are left out.</p>
+      <p><strong>Only shoe searches count.</strong> Everything sits inside Google's Footwear category, so “Travis Scott” means his sneakers, not his tour.</p>
+      <p><strong>Small places are rough.</strong> Google samples and rounds its data. Cities have fewer searches, so many can't be ranked; we then show the closest bigger area and say so. Search terms are mostly in English, which undercounts places like Japan and Korea.</p>
+      <p><strong>A tracked list.</strong> <span id="count"></span> “Heating up” has no fixed list. It shows what Google reports as rising.</p>
+    </div>
+    <p class="fine">Data: <a href="https://trends.google.com/trends/">Google Trends</a>. Places we don't have are looked up with <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo</a>, which receives the place name you type. An independent project, not affiliated with Google, Nike or any brand listed.</p>
+  </footer>
+</div>
+
+<p id="fail" hidden>The charts could not be loaded. Please refresh the page.</p>
+<div id="tip" hidden></div>
+<noscript>INFRARED needs JavaScript to draw its charts.</noscript>
+<script src="app.js"></script>
+</body>
+</html>

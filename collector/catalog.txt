@@ -1,0 +1,313 @@
+# What INFRARED tracks.
+# "+" means "or": every wording listed for an item is pooled and counted as that one item.
+# Google matches searches that contain the words in any order, and everything is counted inside its Footwear category.
+#
+# [sku]    Name | style codes, comma-separated | pooled wordings | brand      (the codes are pooled in automatically)
+# [model]  Name | pooled wordings | brand
+# [collab] Name | pooled wordings | evidence of a released or confirmed shoe | link
+#          Rule: someone with their own co-designed shoe. Athletes and people who only model or endorse are left out.
+# [brand]  Name | pooled wordings
+
+[sku]
+Air Force 1 "Triple White" | CW2288-111 | white air force 1 + white air forces + triple white air force + white af1 + all white air force | Nike
+Air Force 1 "Triple Black" | CW2288-001 | black air force 1 + black air forces + triple black air force + black af1 | Nike
+Travis Scott x Air Force 1 "GTA 6" | JJ7604-001, JJ7602-100 | travis scott gta + gta 6 shoes + gta 6 sneakers + gta air force + gta 6 nike + travis scott air force 1 + travis scott air force one + travis scott af1 + rockstar air force | Nike
+Air Jordan 11 "Space Jam" | CT8012-900 | jordan 11 space jam + jordan 11s space jam + space jam 11 + space jam 11s + jordan space jam + jordan space jams | Jordan
+Air Jordan 4 "Bred" | FV5029-001 | jordan 4 bred + jordan 4s bred + bred 4 + bred 4s + aj4 bred | Jordan
+Air Jordan 4 "Pink Thunder" | HV0823-001 | jordan 4 pink thunder + pink thunder 4 + pink thunder 4s + pink thunder jordan | Jordan
+Air Jordan 4 "Black Cat" | FV5029-010 | jordan 4 black cat + jordan 4s black cat + black cat 4 + black cat 4s + jordan black cat | Jordan
+Dunk Low "Panda" | DD1391-100 | panda dunk + panda dunks + nike panda + nike pandas | Nike
+Air Max 95 OG "Neon" | HM4740-001 | air max 95 neon + airmax 95 neon + neon 95 + neon 95s | Nike
+Air Jordan 11 "Gamma" | CT8012-047 | jordan 11 gamma + gamma 11 + gamma 11s + gamma blue 11 | Jordan
+Air Jordan 11 "Bred" | 378037-061 | jordan 11 bred + bred 11 + bred 11s | Jordan
+Air Jordan 11 "Concord" | 378037-100 | jordan 11 concord + concord 11 + concord 11s + jordan concord | Jordan
+Air Jordan 11 "Cherry" | CT8012-116 | jordan 11 cherry + cherry 11 + cherry 11s | Jordan
+Air Jordan 11 "Legend Blue" | CT8012-104 | jordan 11 legend blue + legend blue 11 + legend blue 11s + columbia 11 | Jordan
+Air Jordan 11 "Cool Grey" | CT8012-005 | jordan 11 cool grey + cool grey 11 + cool grey 11s | Jordan
+Travis Scott x Air Jordan 1 Low "Pink Pack" | IQ7604-100, IQ7604-101 | travis scott pink + travis scott shy pink + travis scott tropical pink | Jordan
+Virgil Abloh Archive x Air Jordan 1 "Alaska" | AA3834-100 | jordan 1 alaska + virgil abloh jordan + off white jordan 1 white + virgil alaska | Jordan
+Air Jordan 5 "Wolf Grey" | DD0587-002 | jordan 5 wolf grey + wolf grey 5 + wolf grey 5s | Jordan
+Kirkland x SB Dunk Low "Costco" | IF0673-001 | costco dunk + costco dunks + costco nike + kirkland nike + kirkland dunk | Nike
+NikeSKIMS Waffle Racer | IW3882-200, IW3882-400 | skims waffle racer + nikeskims waffle | Nike
+Kith x Air Max 95 "Kithmas" | IX3071-410, IX3071-201 | kith air max 95 + kith 95 + kithmas air max | Nike
+Union x Dunk Low | IX2929-200, IF7380-001 | union dunk + union dunks + union la dunk | Nike
+J Balvin x Air Jordan 4 "Amazonas" | IW2872-700 | j balvin jordan 4 + jordan 4 amazonas + balvin jordan | Jordan
+Nigel Sylvester x Air Jordan 4 "Brick After Brick" | IQ8055-100 | brick after brick + nigel sylvester jordan 4 | Jordan
+A Ma Maniere x Air Jordan 4 "Dark Mocha" | IF3102-200 | ma maniere jordan 4 + a ma maniere 4 | Jordan
+Air Jordan 1 "Lost and Found" | DZ5485-612 | jordan 1 lost and found + lost and found 1s + lost and found jordan | Jordan
+Air Jordan 1 '85 "Bred" | HV6674-067 | jordan 1 bred + bred 1 + bred 1s | Jordan
+Air Jordan 1 "University Blue" | 555088-134 | jordan 1 university blue + jordan 1 unc + unc 1s | Jordan
+Air Jordan 1 "Dark Mocha" | 555088-105 | jordan 1 mocha + jordan 1 dark mocha + mocha 1s | Jordan
+Air Jordan 1 "Royal Reimagined" | DZ5485-042 | jordan 1 royal + royal 1s + jordan 1 royal reimagined | Jordan
+Air Jordan 3 "White Cement" | DN3707-100 | jordan 3 white cement + white cement 3 + white cement 3s | Jordan
+Air Jordan 3 "Black Cement" | DN3707-010 | jordan 3 black cement + black cement 3 + black cement 3s | Jordan
+Air Jordan 4 "White Cement" | FV5029-100 | jordan 4 white cement + white cement 4 + white cement 4s | Jordan
+Air Jordan 4 "Military Blue" | FV5029-141 | jordan 4 military blue + military blue 4 + military blue 4s | Jordan
+Air Jordan 4 "Military Black" | DH6927-111 | jordan 4 military black + military black 4 + military black 4s | Jordan
+Air Jordan 4 "White Thunder" | FQ8138-001 | jordan 4 white thunder + white thunder 4 + white thunder 4s | Jordan
+Air Jordan 4 "Red Thunder" | CT8527-016 | jordan 4 red thunder + red thunder 4 + red thunder 4s | Jordan
+Air Jordan 4 "Fear" | FQ8138-002 | jordan 4 fear + fear 4 jordan + jordan fear 4s | Jordan
+Air Jordan 4 "White Oreo" | CT8527-100 | jordan 4 oreo + jordan 4 white oreo + oreo 4 + oreo 4s | Jordan
+Air Jordan 4 "Cave Stone" | FQ8138-200 | jordan 4 cave stone + cave stone 4 + cave stone 4s | Jordan
+Air Jordan 4 "Fire Red" | DC7770-160 | jordan 4 fire red + fire red 4 + fire red 4s | Jordan
+Air Jordan 4 "University Blue" | CT8527-400 | jordan 4 university blue + jordan 4 unc + unc 4s | Jordan
+Nike SB x Air Jordan 4 "Pine Green" | DR5415-103 | jordan 4 pine green + pine green 4 + pine green 4s | Jordan
+Air Jordan 5 "Grape" | HQ7978-100 | jordan 5 grape + grape 5 + grape 5s | Jordan
+Air Jordan 6 "White Infrared" | CT8529-105 | jordan 6 infrared + infrared 6 + infrared 6s + jordan 6 white infrared | Jordan
+Air Jordan 8 "Bugs Bunny" | 305381-100 | jordan 8 bugs bunny + bugs bunny 8 + bugs bunny 8s | Jordan
+Air Jordan 8 "Knicks" | IX8479-010 | jordan 8 knicks + knicks 8 + knicks 8s | Jordan
+Air Jordan 10 "Sacramento" | HJ6779-002 | jordan 10 sacramento + sacramento 10 + jordan 10 kings | Jordan
+Air Jordan 12 "Flu Game" | CT8013-060 | jordan 12 flu game + flu game 12 + flu game 12s | Jordan
+Air Jordan 12 "Taxi" | CT8013-117 | jordan 12 taxi + taxi 12 + taxi 12s | Jordan
+Air Jordan 13 "Flint" | IW3808-400 | jordan 13 flint + flint 13 + flint 13s | Jordan
+Air Max 90 "Infrared" | CT1685-100 | air max 90 infrared + infrared 90 + infrared 90s + nike infrared | Nike
+Air Foamposite One "Galaxy" | FQ4303-400 | galaxy foamposite + galaxy foamposites + galaxy foams + foamposite galaxy | Nike
+Kobe 6 Protro "Grinch" | CW2190-300 | kobe grinch + kobe 6 grinch + grinch 6 + nike grinch | Nike
+Kobe 6 Protro "Reverse Grinch" | FV4921-600 | reverse grinch + kobe reverse grinch | Nike
+Kobe 5 Protro "Bruce Lee" | CD4991-700 | kobe bruce lee + bruce lee 5 + kobe 5 bruce lee | Nike
+Kobe 6 Protro "Mambacita" | CW2190-002 | kobe mambacita + mambacita 6 + nike mambacita | Nike
+Jarritos x SB Dunk Low | FD0860-001 | jarritos dunk + jarritos dunks + jarritos nike | Nike
+Jacquemus x Moon Shoe | HV8547-300, HV8547-001 | jacquemus moon shoe + jacquemus moon shoes + jacquemus nike moon | Nike
+Corteiz x Air Max 95 | FB2709-003, FB2709-300 | corteiz 95 + corteiz 95s + corteiz air max 95 | Nike
+Samba OG "White Black" | B75806 | white samba + white sambas + adidas samba white | Adidas
+Samba OG "Black White" | B75807 | black samba + black sambas + adidas samba black | Adidas
+Superstar "White Black" | EG4958 | white superstar + adidas superstar white + white superstars | Adidas
+Campus 00s "Core Black" | HQ8708 | black campus + campus 00s black + adidas campus black | Adidas
+Handball Spezial "Black Gum" | DB3021 | black spezial + spezial black + adidas spezial black | Adidas
+Wales Bonner x Samba | IF6703, IE0579 | wales bonner samba + wales bonner sambas | Adidas
+Bad Bunny x Ballerina | KI7916, JQ9229 | bad bunny ballerina + bad bunny ballerinas | Adidas
+Bad Bunny x BadBo 1.0 | LB5996, KI4924 | badbo + bad bo adidas + bad bunny badbo | Adidas
+Pharrell x Adistar Jellyfish | KK2889, JP9260 | adistar jellyfish + adidas jellyfish + pharrell jellyfish | Adidas
+Yeezy Boost 350 V2 "Zebra" | CP9654 | yeezy zebra + zebra yeezys + yeezy 350 zebra | Yeezy
+Yeezy Slide "Onyx" | HQ6448 | yeezy slide onyx + yeezy slides onyx + onyx slides + black yeezy slides | Yeezy
+Yeezy Slide "Bone" | FZ5897 | yeezy slide bone + yeezy slides bone + bone slides yeezy | Yeezy
+New Balance 530 "White Silver" | MR530SG | new balance 530 white + white 530 + new balance 530 white silver | New Balance
+New Balance 990v6 "Grey" | M990GL6 | 990v6 grey + new balance 990 grey + grey 990 | New Balance
+Speedcat OG "Red" | 398846-02 | speedcat red + red speedcat + red puma speedcat | Puma
+Speedcat OG "Black" | 398846-01 | speedcat black + black speedcat + black puma speedcat | Puma
+Timberland 6-Inch "Wheat" | 10061 | timberland wheat + wheat timberlands + wheat timbs | Timberland
+
+[model]
+Nike Air Force 1 | air force 1 + air force one + air forces + af1 | Nike
+Nike Dunk | nike dunk + dunk low + nike dunks + sb dunk | Nike
+Nike Shox | nike shox | Nike
+Nike Air Max 95 | air max 95 + airmax 95 + am95 | Nike
+Nike Air Max Plus (TN) | air max plus + nike tn | Nike
+Air Jordan 1 | jordan 1 + jordan 1s + aj1 | Jordan
+Air Jordan 4 | jordan 4 + jordan 4s + aj4 | Jordan
+Air Jordan 11 | jordan 11 + jordan 11s + aj11 | Jordan
+Adidas Samba | adidas samba + adidas sambas + samba og | Adidas
+Adidas Campus | adidas campus + campus 00s | Adidas
+Adidas Spezial | adidas spezial + handball spezial | Adidas
+Adidas Superstar | adidas superstar | Adidas
+Adidas Gazelle | adidas gazelle + adidas gazelles | Adidas
+Adidas Adizero Evo SL | evo sl | Adidas
+Adidas Ultraboost | ultraboost + ultra boost | Adidas
+Adidas Forum | adidas forum | Adidas
+Adidas Stan Smith | stan smith | Adidas
+Adidas SL 72 | adidas sl 72 | Adidas
+Adidas Tokyo | adidas tokyo | Adidas
+Adidas Taekwondo | adidas taekwondo | Adidas
+Anthony Edwards AE | anthony edwards 1 + anthony edwards 2 + ae 1 + ae 2 | Adidas
+Nike Air Max 90 | air max 90 + airmax 90 + am90 | Nike
+Nike Air Max 97 | air max 97 + airmax 97 + am97 | Nike
+Nike Air Max 1 | air max 1 | Nike
+Nike Air Max DN | air max dn | Nike
+Nike Vomero | vomero | Nike
+Nike Pegasus | nike pegasus | Nike
+Nike P-6000 | p-6000 + p6000 | Nike
+Nike Cortez | nike cortez | Nike
+Nike Blazer | nike blazer | Nike
+Nike V2K | nike v2k | Nike
+Nike Vaporfly | vaporfly | Nike
+Nike Alphafly | alphafly | Nike
+Nike Foamposite | foamposite + foamposites | Nike
+Nike Total 90 | total 90 | Nike
+Nike Moon Shoe | nike moon shoe | Nike
+Nike Ja | nike ja + ja 2 + ja 3 | Nike
+Nike Kobe | nike kobe + kobe 5 + kobe 6 + kobe 8 | Nike
+Nike LeBron | nike lebron + lebron shoes | Nike
+Nike KD | nike kd + kd shoes | Nike
+Nike Sabrina | nike sabrina + sabrina 2 + sabrina 3 | Nike
+Nike Book | nike book | Nike
+Air Jordan 3 | jordan 3 + jordan 3s | Jordan
+Air Jordan 5 | jordan 5 + jordan 5s | Jordan
+Air Jordan 6 | jordan 6 + jordan 6s | Jordan
+Air Jordan 12 | jordan 12 + jordan 12s | Jordan
+Air Jordan 13 | jordan 13 + jordan 13s | Jordan
+New Balance 9060 | new balance 9060 + nb 9060 | New Balance
+New Balance 530 | new balance 530 + nb 530 | New Balance
+New Balance 550 | new balance 550 + nb 550 | New Balance
+New Balance 574 | new balance 574 | New Balance
+New Balance 327 | new balance 327 | New Balance
+New Balance 740 | new balance 740 | New Balance
+New Balance 990 | new balance 990 | New Balance
+New Balance 2002R | new balance 2002r | New Balance
+New Balance 1906 | new balance 1906 + new balance 1906r + new balance 1906l | New Balance
+New Balance 204L | new balance 204l | New Balance
+Asics Gel-1130 | gel 1130 + asics 1130 | Asics
+Asics Gel-NYC | gel nyc | Asics
+Asics Gel-Kayano 14 | kayano 14 | Asics
+Asics Gel-Nimbus | gel nimbus + asics nimbus | Asics
+Asics Novablast | novablast | Asics
+Asics Superblast | superblast | Asics
+Asics Gel-Cumulus 16 | cumulus 16 | Asics
+Puma Speedcat | speedcat | Puma
+Puma Suede | puma suede | Puma
+Puma Palermo | puma palermo | Puma
+Puma Deviate Nitro | deviate nitro | Puma
+Onitsuka Tiger Mexico 66 | mexico 66 | Onitsuka Tiger
+Converse Chuck 70 | chuck 70 | Converse
+Converse Chuck Taylor | chuck taylor | Converse
+Vans Old Skool | old skool | Vans
+Vans Knu Skool | knu skool | Vans
+Salomon XT-6 | xt-6 + xt6 + salomon xt 6 | Salomon
+Salomon XT-4 | xt-4 + salomon xt 4 | Salomon
+Salomon ACS Pro | salomon acs | Salomon
+Hoka Clifton | hoka clifton + clifton 10 | Hoka
+Hoka Bondi | hoka bondi + bondi 9 | Hoka
+Hoka Speedgoat | speedgoat | Hoka
+On Cloudmonster | cloudmonster | On
+On Cloudtilt | cloudtilt | On
+Reebok Club C | club c | Reebok
+Reebok Classic | reebok classic | Reebok
+Reebok Question | reebok question | Reebok
+Yeezy Slide | yeezy slide + yeezy slides | Yeezy
+Yeezy Boost 350 | yeezy 350 + yeezy boost 350 | Yeezy
+Yeezy Foam Runner | foam runner | Yeezy
+Saucony ProGrid Omni 9 | progrid omni + omni 9 | Saucony
+Saucony ProGrid Triumph 4 | progrid triumph | Saucony
+Saucony Endorphin Speed | endorphin speed | Saucony
+Mizuno Wave Rider | wave rider | Mizuno
+Curry | curry shoes + steph curry shoes | Under Armour
+Crocs Echo | crocs echo | Crocs
+Timberland 6-Inch Boot | timberland 6 inch + timberland boots | Timberland
+Clarks Wallabee | wallabee + wallabees | Clarks Originals
+Nike Mind 001 | nike mind + mind 001 | Nike
+Adidas Ballerina | adidas ballerina + adidas ballet | Adidas
+Air Jordan 8 | jordan 8 + jordan 8s | Jordan
+Vans Authentic | vans authentic | Vans
+
+[collab]
+Travis Scott | travis scott + cactus jack | 2026-11 Travis Scott’s Cactus Jack x Rockstar Games x Nike Air Force 1 Low “GTA 6” Pack Releases November 2026 | https://www.sneakerfiles.com/travis-scott-cactus-jack-rockstar-games-nike-air-force-1-low/
+Pharrell | pharrell + human race adidas | 2026-12 adidas Originals and Pharrell’s VIRGINIA Unveil Earth-Toned Adistar Jellyfish Duo | https://hypebeast.com/2026/12/virginia-adistar-jellyfish-by-pharrell-kk2888-kk2889-collaboration-release-info/
+Bad Bunny | bad bunny | 2026-11 Official Images Surface for the Bad Bunny x adidas Badbo 1.1 “Blanch Blue” | https://hypebeast.com/2026/12/bad-bunny-adidas-badbo-1-1-blanch-blue-lb9014-official-look-release-info/
+Kith (Ronnie Fieg) | kith + ronnie fieg | 2026-11 KITH x Nike Air Max 95 Holiday Collection Expected To Release On December 11th | https://sneakernews.com/2026/11/19/kith-nike-air-max-95-mustard-blueberry-cranberry/
+Virgil Abloh / Off-White | virgil abloh + off white nike + off white jordan + off white dunk | 2026-12 Extremely Limited Virgil Abloh Archive x Nike Air Force 1 Low “Desert Sand” Drops via Ticket-Holder Raffle | https://hypebeast.com/2026/12/extremely-limited-virgil-abloh-archive-nike-air-force-1-low-desert-sand-drops-via-ticket-holder-raffle/
+Supreme | supreme | 2026-10 Supreme x Nike Air Force 1 Low “Snow Camo” Releases October 2026 | https://www.sneakerfiles.com/supreme-nike-air-force-1-low-snow-camo/
+Skims (Kim Kardashian) | nike skims + nikeskims | 2026-11 NikeSKIMS Unveils Hiking Boot and Running Shoe for 2027 | https://www.sneakerfiles.com/nikeskims-footwear-2027/
+Jacquemus | jacquemus | 2026-09 The Jacquemus x Nike Moon Shoe “Emerald Rise” Is Out Now | https://hypebeast.com/2026/12/jacquemus-nike-moon-shoe-emerald-rise-hv8547-300-release-info/
+Fear of God (Jerry Lorenzo) | fear of god + jerry lorenzo | 2026-05 The Last adidas x Fear Of God Athletics Sneaker Just Dropped | https://sneakernews.com/2026/05/04/adidas-fear-of-god-athletics-iii-cinder/
+Stüssy | stussy | 2025-10 Stüssy x Nike Baltoro Collection Dropping October 10th | https://sneakernews.com/2025/10/06/stussy-nike-baltoro-2025/
+Aimé Leon Dore (Teddy Santis) | aime leon dore + teddy santis | 2026-12 Aimé Leon Dore’s Horween Leather New Balance 993 Capsule Drops On December 4th | https://sneakernews.com/2026/12/02/aime-leon-dore-new-balance-993-holiday-2026/
+A Ma Maniére | ma maniere | 2026-12 A Ma Maniére Turns Up the Saturation on a Six-Pair Nike Air Force 1 Low Pack | https://hypebeast.com/2026/12/a-ma-maniere-nike-air-force-1-low-collab-io1543-200-release-info/
+Salehe Bembury | salehe bembury | 2026-08 Salehe Bembury x PUMA’s New Fusion: the Velum 2 | https://hypebeast.com/2026/12/salehe-bembury-puma-velum-2-release-date-info/
+Sacai | sacai | 2025-05 sacai x Nike Zegamadome SP Pack Releases May 2025 | https://www.sneakerfiles.com/sacai-nike-zegamadome/
+Corteiz | corteiz | 2026-12 Corteiz Brings the Nike Shox R419 “Black Widow” to NYC’s Seward Park | https://hypebeast.com/2026/12/corteiz-nike-confirm-christmas-day-release-shox-r419-black-widow-release-info/
+Wales Bonner | wales bonner | 2026-10 adidas Originals by Wales Bonner FW26 Reimagines Retro Sportswear Through Refined Tailoring | https://hypebeast.com/2026/12/adidas-originals-by-wales-bonner-fall-winter-2026-collection-campaigns-release-info/
+Kaws | kaws | 2026-12 KAWS x Air Jordan 4 “Dark Grey” Releases May 2027 | https://www.sneakerfiles.com/kaws-air-jordan-4-dark-grey-2027/
+Billie Eilish | billie eilish | 2023-03 Billie Eilish’s Patchworked Nike Air Force 1 Collab Returns In White Colorway | https://sneakernews.com/2023/03/09/billie-eilish-nike-air-force-1-low-dz3674-100/
+Rihanna (Fenty) | fenty puma + rihanna | 2025-01 PUMA and Rihanna Introduce All-New FENTY Avanti LS | https://hypebeast.com/2025/12/puma-rihanna-avanti-ls-release-date-info/
+A$AP Rocky | asap rocky + a$ap rocky | 2026-12 A$AP Rocky’s Rugged PUMA Straycat Goes Stealth Mode In Black | https://sneakernews.com/2026/12/09/asap-rocky-puma-straycat-v6-406724-03/
+Tyler, the Creator | tyler the creator + golf le fleur + golf wang | 2026-11 Tyler, The Creator Introduces the Bronco Boot Low, His Converse Workwear Boot Gone Low-Top | https://hypebeast.com/2026/12/tyler-the-creator-converse-bronco-boot-low-new-pro-leather-jogger-collaboration-collection-release-info/
+J Balvin | j balvin | 2026-09 J Balvin x Air Jordan 4 “Amazonas” Releases October 2026 | https://www.sneakerfiles.com/j-balvin-air-jordan-4-lemonade/
+Drake (Nocta) | nocta + drake nike | 2026-06 NOCTA x Nike Cryoshot Tiempo ’94 Releases June 2026 | https://www.sneakerfiles.com/nocta-nike-cryoshot-tiempo-94/
+Kendrick Lamar (pgLang) | kendrick lamar + pglang | 2023-10 pgLang’s Second Collaborative Converse Chuck 70 Is Here, but You Won’t Get To Pick Which Style You Take Home | https://hypebeast.com/2023/12/pglang-converse-chuck-70-release-info/
+Central Cee | central cee + syna world | 2026-04 Central Cee’s Syna x Nike Air Force 1 ‘07 “Dark Beetroot and Red Oxide” Receives an Official Release Date | https://hypebeast.com/2026/12/syna-nike-air-force-1-07-dark-beetroot-red-oxide-io9970-638-release-info/
+Jennie | jennie adidas + jennie | 2026-08 JENNIE’s First adidas Collaboration, The Superstar Ballet, Drops On September 1st | https://sneakernews.com/2026/08/20/jennie-blackpink-adidas-superstar-square-ballet/
+Union LA | union la + union jordan + union dunk | 2026-11 Union Nike Dunk Low “Natural Selection Eclipse” Releases November 2026 | https://www.sneakerfiles.com/union-nike-dunk-low-natural-selection-eclipse/
+Action Bronson | action bronson | 2026-12 Action Bronson Teases The New Balance 2811 “Brushwolf” | https://sneakernews.com/2026/12/18/action-bronson-new-balance-2811-brushwolf/
+Joe Freshgoods | joe freshgoods + jfg new balance | 2026-12 Joe Freshgoods Draws From Chicago Public School Uniforms for New Balance 990v3 “Uniform Clothes” Pack | https://hypebeast.com/2026/12/joe-freshgoods-new-balance-990v3-uniform-clothes-pack-first-look/
+JJJJound | jjjjound | 2026-12 New Balance Confirms December Release for JJJJound x New Balance 990v3 “Beige Suede” | https://hypebeast.com/2026/12/jjjjound-new-balance-990v3-beige-suede-u9904d8-general-release-info/
+Fragment (Hiroshi Fujiwara) | fragment jordan + fragment nike + fragment design + fragment timberland | 2026-12 fragment design Stamps Its Lightning Bolt on Timberland’s 6-Inch Boot and 3-Eye Boat Shoe | https://hypebeast.com/2026/12/fragment-design-timberland-6-inch-boot-3-eye-boat-shoe-tb0a5rnweq4-tb0a5rnw07f-tb0a5n5uw02-collaboration-release-info/
+Undefeated | undefeated | 2026-12 First Look at the Undefeated x Air Jordan 5 Golf “Moon Fossil” | https://hypebeast.com/2026/12/aundefeated-air-jordan-5-golf-moon-fossil-ju5470-001-first-look-release-info/
+Concepts | concepts dunk + concepts new balance + concepts nike | 2026-11 Concepts x New Balance 204L “Pied” Draws On The History Of Women’s Suiting | https://sneakernews.com/2026/11/27/concepts-new-balance-204l-pied/
+Bodega | bodega new balance + bodega salomon + bodega nike | 2025-08 Bodega Reimagines the Salomon XT-4 OG for Life off the Clock | https://hypebeast.com/2025/12/bodega-salomon-xt-4-og-the-glider-release-info/
+Patta | patta | 2026-10 Patta x Air Jordan 1 High OG Pack Releases Fall 2027 | https://www.sneakerfiles.com/patta-air-jordan-1-high-og-2027/
+Awake NY | awake ny | 2026-08 Here’s How Limited The Awake NY x Air Jordan 6 Will Be | https://sneakernews.com/2026/08/21/awake-jordan-6/
+Clot (Edison Chen) | clot adidas + clot nike + edison chen | 2025-12 The Bape x CLOT x adidas Superstar “Camo” Drops December 5th | https://sneakernews.com/2025/12/03/bape-clot-adidas-superstar-release-date-kj1473/
+Kiko Kostadinov | kiko kostadinov | 2026-12 Kiko Kostadinov and Crocs Expand Their Partnership With VAALS II | https://hypebeast.com/2026/12/kiko-kostadinov-crocs-vaals-ii-collaboration-black-blue-black-espresso-release-info/
+Cecilie Bahnsen | cecilie bahnsen | 2026-08 Cecilie Bahnsen Softens the ASICS GEL-KINETIC FR With Whimsical Details | https://hypebeast.com/2026/12/cecilie-bahnsen-softens-the-asics-gel-kinetic-fr-with-whimsical-details/
+Comme des Garçons | comme des garcons + cdg converse | 2026-10 The New Balance 1890A That Walked COMME des GARÇONS HOMME’s Paris Runway Has a Release Date | https://hypebeast.com/2026/12/comme-des-garcons-homme-new-balance-1890a-black-charcoal-beige-orange-release-info/
+Miu Miu | miu miu new balance | 2026-10 Miu Miu and New Balance Rework the RC150 With Toe-Tied Laces | https://hypebeast.com/2026/12/miu-miu-new-balance-rc150-spring-summer-2027-paris-fashion-week-runway-collaboration-closer-look/
+Loewe | loewe on + loewe cloudtilt + loewe cloudmonster | 2026-05 The LightSpray Cloudmonster Leads LOEWE x On’s Latest Sneaker Collaboration | https://hypebeast.com/2026/12/loewe-on-lightspray-cloudmonster-cloudtilt-hi-cloudsolo-collaboration-collaboration-release-info/
+Martine Rose | martine rose | 2026-11 Martine Rose’s Nike Trax SP Transforms Track Spikes Into Women’s Footwear | https://sneakernews.com/2026/11/27/martine-rose-nike-trax-sp/
+Dior | dior jordan + dior jordan 1 | 2020-07 Five Million People Signed-up to Buy the Dior x Air Jordan 1 | https://www.sneakerfiles.com/dior-air-jordan-1-air-dior-collection-release-date-info/
+Louis Vuitton | louis vuitton nike + louis vuitton air force + louis vuitton air force 1 | 2023-03 Could More Louis Vuitton x Nike Air Force 1s Be In The Works? | https://sneakernews.com/2023/03/30/louis-vuitton-nike-air-force-1-green-suede-sample-2023/
+Palace | palace adidas + palace nike + palace skateboards | 2026-09 Palace x Nike Air Max Plus Releasing Summer 2027 | https://sneakernews.com/2026/09/10/palace-nike-air-max-plus/
+Bape | bape + bape adidas + bape crocs | 2026-06 BAPE x adidas Adizero EVO SL Releases June 2026 | https://www.sneakerfiles.com/bape-adidas-adizero-evo-sl/
+Levi's | levis jordan + levis nike + levis new balance | 2026-02 The Levi’s x Air Jordan 3 “Indigo” Releases On February 25th | https://sneakernews.com/2026/02/18/jordan-3-levis/
+Lego | lego nike + lego adidas + lego crocs | 2026-06 LEGO x Nike Dunk Low “Bright Concord” Releases June 2026 | https://www.sneakerfiles.com/lego-nike-dunk-low-bright-concord/
+Pokémon | pokemon | 2026-11 Pokémon and Crocs Celebrate 30th Anniversary With Pikachu, Gengar, and Jigglypuff | https://hypebeast.com/2026/12/pokemon-crocs-classic-clogs-30th-anniversary-pikachu-gengar-jigglypuff-collaboration-release-info/
+Westside Gunn | westside gunn | 2026-12 Westside Gunn’s Saucony Paramount Max Is Inspired By His Wrestling Promotion | https://sneakernews.com/2026/12/15/westside-gunn-saucony-paramount-max/
+Satoshi Nakamoto | satoshi nakamoto | 2026-10 Satoshi Nakamoto x Vans Era “Gems” Launches On October 16th | https://sneakernews.com/2026/10/14/satoshi-nakamoto-vans-otw-era-95-gems-vn00114esn0/
+Song for the Mute | song for the mute | 2026-09 Song for the Mute and adidas Originals Revisit Heritage Icons for FW26 | https://hypebeast.com/2026/12/song-for-the-mute-adidas-originals-samba-og-sftm-010-sl-72-pro-sftm-011-first-look-release-info/
+Celine | celine reebok | 2026-09 Celine’s $750 Reebok Collaboration Is Here | https://sneakernews.com/2026/09/10/celine-reebok-freestyle/
+SoleFly | solefly | 2026-11 The SoleFly Air Jordan 5 EQL Raffle Goes Live On November 27th | https://sneakernews.com/2026/11/09/solefly-air-jordan-5-black-aurora-green-anthracite-iu0734-001/
+Social Status | social status jordan + social status nike | 2026-11 Social Status x Air Jordan 1 Low OG “Sashiko” Releases December 2026 | https://www.sneakerfiles.com/social-status-air-jordan-1-low-og-2026/
+Cactus Plant Flea Market | cactus plant flea market + cpfm | 2026-12 Cactus Plant Flea Market and Nike Officially Launch the Air Flea 1 in Three Colorways | https://hypebeast.com/2026/12/cactus-plant-flea-market-nike-officially-launch-air-flea-1-three-colorways/
+Undercover | undercover nike + undercover vans + gyakusou | 2026-06 Vans And Undercover Reconvene With Original Art And Gridded Sk8 His | https://sneakernews.com/2026/06/23/undercover-vans-otw-slip-on-sk8-hi/
+Denim Tears | denim tears | 2026-12 Timberland x Denim Tears FW26 Stamps the Cotton Wreath on New York’s Favorite Boots | https://hypebeast.com/2026/12/timberland-denim-tears-fall-winter-fw-2026-collaboration-collection-release-info/
+Brain Dead | brain dead | 2026-11 Brain Dead x adidas Originals Complete the Adventure Collection With Apparel and Accessories | https://hypebeast.com/2026/12/brain-dead-adidas-originals-full-collection-collaboration-release-info/
+Willy Chavarria | willy chavarria | 2026-10 Willy Chavarria Is Behind the adidas Originals adiSignature Collection | https://hypebeast.com/2026/12/adidas-originals-adisignature-willy-chavarria-collection-release-info/
+Stone Island | stone island new balance + stone island | 2026-06 Official Look at the Stone Island x New Balance 1890 “Deep Forest” | https://hypebeast.com/2026/12/stone-island-new-balance-1890-deep-forest-u1890si-release-info/
+Carhartt WIP | carhartt nike + carhartt new balance + carhartt wip | 2026-11 The Carhartt WIP x Nike Air Max Goadome Low Gets Its First Official Look | https://hypebeast.com/2026/12/carhartt-wip-nike-air-max-goadome-low-twilight-marsh-iw6306-300-official-images/
+MM6 Maison Margiela | mm6 salomon + mm6 | 2026-10 MM6 Maison Margiela Has Eight Salomon Drops This Winter | https://sneakernews.com/2026/10/19/mm6-maison-margiela-salomon-fw26/
+Jae Tips | jae tips | 2026-11 Jae Tips x Nike Air Bakin’ Low Unveiled In White | https://sneakernews.com/2026/11/16/nike-air-bakin-low-jaetips-savior-iv6795-400/
+Rick Owens | rick owens adidas + rick owens converse + drkshdw converse | 2026-12 adidas and Rick Owens Celebrate 10 Years of the Mastodon With Limited-Edition Reissue | https://hypebeast.com/2026/12/adidas-by-rick-owens-mstdn-pro-10y-lm9662-release-info/
+Nigo | nigo + human made adidas + human made nike | 2026-10 Nike Brings Together Nigo And j-hope For A Major Air Force 1 Crossover | https://sneakernews.com/2026/10/08/nigo-j-hope-nike-air-force-1/
+Eminem | eminem | 2026-08 Eminem x Air Jordan 4 “Encore” Releases May 2027 | https://www.sneakerfiles.com/eminem-air-jordan-4-encore-2027/
+Thom Browne | thom browne asics + thom browne | 2026-02 Thom Browne’s Third And Final ASICS GEL-Kayano 14 Drops Today | https://sneakernews.com/2026/02/09/thom-browne-asics-gel-kayano-14/
+Hello Kitty | hello kitty | 2024-09 Hello Kitty’s Big Red Bow Replaces The Stripes On The adidas Superstar | https://sneakernews.com/2024/09/25/hello-kitty-adidas-superstar-if4399-release-date/
+Swarovski | swarovski nike + swarovski jordan + swarovski | 2026-11 First Look At The Nike Ja 4 “Swarovski” | https://sneakernews.com/2026/11/27/nike-ja-4-swarovski/
+Sean Wotherspoon | sean wotherspoon | 2026-10 Sean Wotherspoon and Mizuno Sportstyle Unveil Wave MG4 LS SW Capsule | https://hypebeast.com/2026/12/sean-wotherspoon-mizuno-sportstyle-wave-mg4-ls-sw-collaboration-release-info/
+
+[brand]
+Nike
+Adidas
+Puma
+Jordan
+Crocs
+Skechers
+New Balance
+Asics
+Vans
+Converse
+Timberland
+Reebok
+On | on cloud + on running + on shoes
+Hoka
+Birkenstock
+Salomon
+Under Armour
+Fila
+Brooks
+Mizuno
+Saucony
+Onitsuka Tiger
+Lacoste
+Golden Goose
+Yeezy
+Balenciaga
+Veja
+Merrell
+Olympikus
+Umbro
+Kappa
+Le Coq Sportif
+Diadora
+Li-Ning | li ning
+Anta
+Altra | altra shoes + altra running
+Topo Athletic | topo athletic
+Keen | keen shoes + keen boots + keen sandals
+Autry
+Karhu
+Oakley | oakley shoes
+Clarks Originals | clarks originals + clarks wallabee
+Bape | bape shoes + bapesta
+Maison Mihara Yasuhiro | mihara yasuhiro
+Rick Owens
+Maison Margiela | margiela
+Hey Dude | hey dude
+K-Swiss | k swiss

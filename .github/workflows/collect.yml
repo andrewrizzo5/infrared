@@ -1,0 +1,29 @@
+# OPTIONAL. Tries to collect from GitHub's servers instead of your Mac. Google often refuses
+# requests from cloud servers, so this only runs when you press "Run workflow". If a manual run
+# succeeds, uncomment the schedule to stop depending on your Mac.
+name: Collect in the cloud (experimental)
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "17 */6 * * *"
+permissions:
+  contents: write
+  actions: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 collector/collect.py --minutes 60
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Update search data"
+          git push
+          gh workflow run site.yml

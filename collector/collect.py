@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Collect sneaker search data from Google Trends. No API key, no packages to install.
+
+  python3 collector/collect.py                 refresh whatever is due
+  python3 collector/collect.py --only 7d,rising
+  python3 collector/collect.py --force         refresh even if it is recent
+  python3 collector/collect.py --minutes 20    stop cleanly after 20 minutes
+
+Every finished piece is saved at once, so a stopped run picks up where it left off, and a failed
+run never damages what the site is already showing.
+"""
+import argparse, json, os, re, sys, time
+from datetime import datetime, timezone
+
+from build import build
+from catalog import KINDS, load
+from rank import batches, merge
+from trends import RateLimited, Trends
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(ROOT, "data", "raw")
+HOUR = 3600
+# Countries broken down into states or provinces and cities, most useful first.
+DEEP = ["US", "CA", "GB", "AU", "FR", "DE", "IT", "ES", "JP", "BR", "MX", "PH", "IN", "NL", "ZA"]
+# name: (Google time window, geography, include the time series?, refresh after this many hours, breakdowns)
+JOBS = {
+    "7d": ("now 7-d", "", True, 11, ("COUNTRY",)),
+    "30d": ("today 1-m", "", True, 20, ("COUNTRY",)),
+    "12m": ("today 12-m", "", True, 24 * 6, ("COUNTRY",)),
+}
+for _c in DEEP:
+    JOBS[_c] = ("today 1-m", _c, False, 24 * 7, ("REGION", "DMA", "CITY") if _c == "US" else ("REGION", "CITY"))
+RISING_HOURS = 20
+SEEDS = ["", "nike", "jordan", "adidas", "new balance", "asics", "travis scott"]
+COUNTRIES = [c for c in DEEP if c != "US"]
+
+
+def write(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(path + ".tmp", path)
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def popularity_order(kind, items):
+    """Best known ranking first; anything never measured keeps its place in the catalog file."""
+    seen = {}
+    for job in ("30d", "7d", "12m"):
+        for i, v in ((read(os.path.join(RAW, "%s-%s.json" % (job, kind))) or {}).get("world") or {}).items():
+            seen.setdefault(i, v)
+    ids = [x["id"] for x in items]
+    if not seen:
+        return ids
+    position = {i: n for n, i in enumerate(ids)}
+    return sorted(ids, key=lambda i: (-seen.get(i, 0), position[i]))
+
+
+def due(path, hours, force):
+    old = read(path)
+    return force or not old or time.time() - old.get("updated", 0) > hours * HOUR
+
+
+def run_ranking(t, job, kind, items, stop):
+    when, geo, series, _, maps = JOBS[job]
+    month = read(os.path.join(RAW, "30d-%s.json" % kind))
+    if job != "30d" and month:  # spend requests only on items Google showed some interest in this month
+        seen = month["regions"].get(geo, {}) if geo else month["world"]
+        tracked = set(month.get("asked") or [])
+        items = [x for x in items if x["id"] in seen or x["id"] not in tracked]
+    if len(items) < 3:
+        return
+    query = {x["id"]: x["query"] for x in items}
+    path = os.path.join(RAW, "partial", "%s-%s.json" % (job, kind))
+    part = read(path)
+    # Reuse half-finished work only while it is fresh enough to be comparable.
+    if not part or time.time() - part["started"] > 2 * HOUR or part["query"] != query:
+        part = {"started": time.time(), "query": query, "groups": batches(popularity_order(kind, items)), "done": []}
+    for n, ids in enumerate(part["groups"]):
+        if n < len(part["done"]):
+            continue
+        stop()
+        times, rows, places = t.compare([query[i] for i in ids], when, geo, series, maps)
+        part["done"].append([ids, times, rows, places])
+        write(path, part)
+    out = merge([tuple(d) for d in part["done"]])
+    out["updated"], out["asked"] = int(time.time()), sorted(query)
+    write(os.path.join(RAW, "%s-%s.json" % (job, kind)), out)
+    os.remove(path)
+
+
+def run_rising(t, geo, stop):
+    when = "now 7-d" if not geo else "today 1-m"
+    top, rising = [], []
+    for seed in SEEDS if geo in ("", "US") else SEEDS[:4]:
+        stop()
+        a, b = t.related(seed, when, geo)
+        if seed == "":
+            top = a
+        rising += [[q, v, label, seed] for q, v, label in b]
+    write(os.path.join(RAW, "rising", (geo or "WW") + ".json"),
+          {"updated": int(time.time()), "window": "7d" if not geo else "30d", "top": top, "rising": rising})
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--only", default=",".join(["30d", "rising", "7d", "US", "12m"] + DEEP[1:]),
+                    help="comma-separated: 7d, 30d, 12m, rising, or a country code such as US")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--minutes", type=float, default=0)
+    ap.add_argument("--gap", type=float, default=20, help="seconds between requests")
+    a = ap.parse_args()
+    began = time.time()
+
+    class OutOfTime(Exception):
+        pass
+
+    def stop():
+        if a.minutes and time.time() - began > a.minutes * 60:
+            raise OutOfTime()
+
+    items = load()
+    t = Trends(gap=a.gap, log=lambda m: print(m, flush=True))
+    code = 0
+    try:
+        for job in a.only.split(","):
+            if job == "rising":
+                for geo in ["", "US"] + COUNTRIES:
+                    if due(os.path.join(RAW, "rising", (geo or "WW") + ".json"), RISING_HOURS, a.force):
+                        run_rising(t, geo, stop)
+                        print("rising %s done (%d requests)" % (geo or "WW", t.requests), flush=True)
+                continue
+            for kind in KINDS:
+                if due(os.path.join(RAW, "%s-%s.json" % (job, kind)), JOBS[job][3], a.force):
+                    run_ranking(t, job, kind, [x for x in items if x["kind"] == kind], stop)
+                    build()
+                    print("%s %s done (%d requests)" % (job, kind, t.requests), flush=True)
+    except OutOfTime:
+        print("Time limit reached. The next run continues from here.")
+    except RateLimited as e:
+        print("Google is limiting requests (%s). Progress is saved; try again in a few hours." % e)
+        code = 3
+    build()
+    print("Finished: %d requests in %.0f min" % (t.requests, (time.time() - began) / 60))
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
