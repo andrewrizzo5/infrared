@@ -1,6 +1,6 @@
 import os, sys, random, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "collector"))
-from rank import batches, chain, change, merge, to_index
+from rank import add_tail, batches, chain, change, merge, to_index
 from build import rising_rows
 from pool import pool, matcher
 from catalog import load
@@ -89,11 +89,57 @@ class Rank(unittest.TestCase):
         for x in load():
             self.assertTrue(0 < len(x["query"]) <= LIMIT, x["id"])
 
-    def test_collaborators_leave_out_clothing(self):
-        q = {x["name"]: x["query"] for x in load() if x["kind"] == "collab"}
-        self.assertEqual(q["Supreme"], "supreme -socks -hoodie -shirt")
-        self.assertEqual(q["Travis Scott"].count("-socks"), 2)  # once per wording
-        self.assertNotIn("-", q["Palace"].split(" + ")[0])
+    def test_collaborators_count_only_sneaker_searches(self):
+        from catalog import names_shoe
+        self.assertFalse(names_shoe("supreme"))
+        for x in load():
+            if x["kind"] == "collab":
+                self.assertTrue(all(names_shoe(w) for w in x["query"].split(" + ")), x["name"])
+
+    def test_models_are_exact_shoes(self):
+        names = {x["name"] for x in load() if x["kind"] == "model"}
+        for exact in ("Nike Kobe 6 Protro", "Nike Vomero Plus", "Nike Zoom Vomero 5"):
+            self.assertIn(exact, names)
+        for family in ("Nike Vomero", "Nike Kobe", "Air Jordan 1", "Nike LeBron", "Nike Dunk"):
+            self.assertNotIn(family, names)
+
+    def test_adidas_is_lowercase(self):
+        for x in load():
+            self.assertNotIn("Adidas", x["name"] + x.get("brand", ""))
+
+    def test_screening_finds_hidden_models_and_resumes(self):
+        import collect, tempfile
+        models = [x for x in load() if x["kind"] == "model"]
+        big = {models[2]["query"]: 900, models[500]["query"]: 30, models[1200]["query"]: 12}
+
+        class Fake:
+            requests = 0
+            def compare(self, terms, *a):
+                self.requests += 2
+                v = [100 if n == 0 else sum(big.get(p, 0) for p in self.parts(q)) for n, q in enumerate(terms)]
+                return [], [[round(100 * x / max(v)) for x in v]] * 30, {}
+            def parts(self, q):
+                return [b for b in big if (" + " + b + " + ") in " + " + q + " + "]
+
+        old = collect.SCAN
+        with tempfile.TemporaryDirectory() as d:
+            collect.SCAN = os.path.join(d, "scan.json")
+            try:
+                t = Fake()
+                collect.run_scan(t, models, lambda: None)
+                got = collect.read(collect.SCAN)
+                used = t.requests
+                collect.run_scan(t, models, lambda: None)
+                self.assertEqual(t.requests, used)  # nothing left to do
+            finally:
+                collect.SCAN = old
+        self.assertEqual(len(got), len(models))
+        self.assertLess(used, 600)
+        self.assertEqual({i for i, e in got.items() if e["v"] > 0},
+                         {models[n]["id"] for n in (2, 500, 1200)} | {collect.ANCHOR})
+
+    def test_tail_joins_the_same_scale(self):
+        self.assertEqual(add_tail({"a": 50, "b": 10}, {"a": 5, "b": 1, "c": 0.5, "d": 0}), {"a": 50, "b": 10, "c": 5})
 
     def test_catalog_loads(self):
         self.assertGreater(len(load()), 200)

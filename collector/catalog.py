@@ -11,18 +11,19 @@ def slug(s):
 LIMIT = 100  # Google refuses a search phrase longer than this
 
 
-# Google files socks and some clothing under footwear. "supreme socks" alone was a third of Supreme.
-NOT_SHOES = " -socks -hoodie -shirt"
-SHOE_WORDS = set("nike adidas jordan crocs converse vans puma reebok asics salomon timberland dunk sb shoes on".split())
+# A collaborator's wording must name a shoe or a shoe brand: "supreme nike" counts, "supreme" alone does not.
+SHOE_WORDS = set("""nike adidas jordan new-balance asics converse vans puma reebok salomon crocs clarks timberland saucony mizuno
+shoes sneakers af1 air dunk force max waffle vaporwaffle cortez shox mule rift samba sambas superstar gazelle campus nmd sl
+ballerina jellyfish badbo speedcat creeper avanti moon humara on cloudtilt cloudmonster hot cryoshot glide flea jabbar lobster
+goadome penny kobe 95 zoom jumpman gta evo""".split())
 
 
 def plain(wording):
     return " ".join(w for w in wording.split() if not w.startswith("-"))
 
 
-def only_shoes(wording):
-    """Leave clothing out of a bare name. Google applies an exclusion only to the wording it follows."""
-    return wording if SHOE_WORDS & set(wording.split()) or "new balance" in wording else wording + NOT_SHOES
+def names_shoe(wording):
+    return bool(SHOE_WORDS & set(plain(wording).replace("new balance", "new-balance").split()))
 
 
 def fit(wordings):
@@ -68,11 +69,14 @@ def load(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.
             elif kind == "collab":
                 if not p[3].startswith("https://"):
                     raise ValueError("catalog.txt line %d: a collaborator needs a link proving a released shoe" % n)
+                loose = [w for w in p[1].split(" + ") if not names_shoe(w)]
+                if loose:
+                    raise ValueError("catalog.txt line %d: name a shoe or shoe brand in %s" % (n, loose))
                 x.update(query=p[1], proof=p[2], link=p[3])
             else:
                 x.update(query=p[1] or p[0].lower(), brand=p[2])
             ways = x["query"].split(" + ")
             x["ways"] = [plain(w) for w in ways]  # every wording, for pooling rising searches
-            x["query"] = fit([only_shoes(w) for w in ways] if kind == "collab" else ways)  # what Google is asked
+            x["query"] = fit(ways)  # what Google is asked
             items.append(x)
     return items

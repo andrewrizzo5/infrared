@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from catalog import KINDS, load
 from pool import pool
-from rank import change, to_index
+from rank import add_tail, change, to_index
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
@@ -55,6 +55,8 @@ def build(site=os.path.join(ROOT, "site", "data")):
             r = _read("%s-%s.json" % (job, kind))
             if not r:
                 continue
+            if job == "30d" and kind == "model":  # every other model, from the quick screening pass
+                r["world"] = add_tail(r["world"], {i: e["v"] for i, e in (_read("scan.json") or {}).items()})
             data["updated"][job] = min(data["updated"].get(job, 1 << 60), r["updated"])
             for c, s in [("WW", r["world"])] + list(r["regions"].items()):
                 s = keep(s)

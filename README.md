@@ -37,6 +37,7 @@ Edit `collector/catalog.txt`: one line per item, with notes at the top of the fi
 ## How it works
 
 - `collector/trends.py` asks Google Trends to compare five search terms at a time, inside its Footwear category.
+- `collector/collect.py` first takes a quick look at every exact model, then compares only the most searched ones carefully.
 - `collector/rank.py` links those overlapping groups of five into one ranking.
 - `collector/pool.py` pools the many wordings of one shoe into one entry.
 - `collector/build.py` writes the files in `site/data/` that the website reads.

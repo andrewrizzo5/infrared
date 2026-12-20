@@ -27,7 +27,8 @@ function scores(kind = S.kind, t = S.t, r = S.r) {
   return set && set[kind] || null;
 }
 // Below 1 out of 100 the order is rounding noise, so those are not ranked.
-const ranked = s => Object.entries(s || {}).filter(([i, v]) => byId[i] && v >= 1).sort((a, b) => b[1] - a[1]);
+// Models are exact shoes, so there are far more of them and their scores run smaller.
+const ranked = s => Object.entries(s || {}).filter(([i, v]) => byId[i] && v >= (byId[i].kind === 'model' ? .2 : 1)).sort((a, b) => b[1] - a[1]);
 
 // ---- state, kept in the address so any view can be shared
 function readHash() {

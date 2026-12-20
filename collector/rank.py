@@ -67,6 +67,16 @@ def merge(results):
             "world": {i: round(v, 5) for i, v in world.items() if v > 0}}
 
 
+def add_tail(exact, rough):
+    """Place items that only had a quick screening below (or among) the carefully chained ones, on the same scale."""
+    both = [i for i in exact if exact[i] > 0 and rough.get(i, 0) > 0]
+    if not both:
+        return exact
+    ratios = sorted(exact[i] / rough[i] for i in both)
+    f = ratios[len(ratios) // 2]
+    return {**{i: round(v * f, 5) for i, v in rough.items() if v > 0}, **exact}
+
+
 def to_index(scores, digits=1):
     """Rescale so the top item is 100."""
     top = max(scores.values(), default=0)
