@@ -20,7 +20,8 @@ from trends import RateLimited, Trends
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
 HOUR = 3600
-# Countries broken down into states or provinces and cities, most useful first.
+# Countries broken down into states or provinces (and metro areas in the US), most useful first.
+# Google lists cities too, but returns them blank, even for "nike" across the whole UK.
 DEEP = ["US", "CA", "GB", "AU", "FR", "DE", "IT", "ES", "JP", "BR", "MX", "PH", "IN", "NL", "ZA"]
 # name: (Google time window, geography, include the time series?, refresh after this many hours, breakdowns)
 JOBS = {
@@ -29,7 +30,7 @@ JOBS = {
     "12m": ("today 12-m", "", True, 24 * 6, ("COUNTRY",)),
 }
 for _c in DEEP:
-    JOBS[_c] = ("today 1-m", _c, False, 24 * 7, ("REGION", "DMA", "CITY") if _c == "US" else ("REGION", "CITY"))
+    JOBS[_c] = ("today 1-m", _c, False, 24 * 7, ("REGION", "DMA") if _c == "US" else ("REGION",))
 RISING_HOURS = 20
 SEEDS = ["", "nike", "jordan", "adidas", "new balance", "asics", "travis scott"]
 COUNTRIES = [c for c in DEEP if c != "US"]
@@ -81,7 +82,7 @@ def run_ranking(t, job, kind, items, stop):
     path = os.path.join(RAW, "partial", "%s-%s.json" % (job, kind))
     part = read(path)
     # Reuse half-finished work only while it is fresh enough to be comparable.
-    if not part or time.time() - part["started"] > 2 * HOUR or part["query"] != query:
+    if not part or time.time() - part["started"] > 12 * HOUR or part["query"] != query:
         part = {"started": time.time(), "query": query, "groups": batches(popularity_order(kind, items)), "done": []}
     for n, ids in enumerate(part["groups"]):
         if n < len(part["done"]):

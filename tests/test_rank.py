@@ -83,6 +83,18 @@ class Rank(unittest.TestCase):
         for banned in ("sweeney", "cunningham", "sylvester", "post malone", "rosal"):
             self.assertNotIn(banned, names)
 
+    def test_searches_fit_googles_limit(self):
+        from catalog import LIMIT, fit
+        self.assertEqual(fit(["jordan 4 bred", "bred jordan 4 2026", "bred 4s"]), "jordan 4 bred + bred 4s")
+        for x in load():
+            self.assertTrue(0 < len(x["query"]) <= LIMIT, x["id"])
+
+    def test_collaborators_leave_out_clothing(self):
+        q = {x["name"]: x["query"] for x in load() if x["kind"] == "collab"}
+        self.assertEqual(q["Supreme"], "supreme -socks -hoodie -shirt")
+        self.assertEqual(q["Travis Scott"].count("-socks"), 2)  # once per wording
+        self.assertNotIn("-", q["Palace"].split(" + ")[0])
+
     def test_catalog_loads(self):
         self.assertGreater(len(load()), 200)
 

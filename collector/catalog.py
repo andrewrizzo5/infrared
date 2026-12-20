@@ -8,6 +8,39 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.replace("'", "")).strip("-")
 
 
+LIMIT = 100  # Google refuses a search phrase longer than this
+
+
+# Google files socks and some clothing under footwear. "supreme socks" alone was a third of Supreme.
+NOT_SHOES = " -socks -hoodie -shirt"
+SHOE_WORDS = set("nike adidas jordan crocs converse vans puma reebok asics salomon timberland dunk sb shoes on".split())
+
+
+def plain(wording):
+    return " ".join(w for w in wording.split() if not w.startswith("-"))
+
+
+def only_shoes(wording):
+    """Leave clothing out of a bare name. Google applies an exclusion only to the wording it follows."""
+    return wording if SHOE_WORDS & set(wording.split()) or "new balance" in wording else wording + NOT_SHOES
+
+
+def fit(wordings):
+    """Join wordings into one pooled search, most important first, within Google's length limit.
+
+    Google counts "jordan 4 bred 2026" under "jordan 4 bred" already, so the longer one adds nothing.
+    """
+    sets = [frozenset(plain(w).split()) for w in wordings]
+    out = ""
+    for i, w in enumerate(wordings):
+        if any(s < sets[i] or (s == sets[i] and j < i) for j, s in enumerate(sets)):
+            continue
+        longer = out + " + " + w if out else w
+        if len(longer) <= LIMIT:
+            out = longer
+    return out
+
+
 def load(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.txt")):
     items, kind, seen = [], None, set()
     with open(path, encoding="utf-8") as f:
@@ -38,5 +71,8 @@ def load(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.
                 x.update(query=p[1], proof=p[2], link=p[3])
             else:
                 x.update(query=p[1] or p[0].lower(), brand=p[2])
+            ways = x["query"].split(" + ")
+            x["ways"] = [plain(w) for w in ways]  # every wording, for pooling rising searches
+            x["query"] = fit([only_shoes(w) for w in ways] if kind == "collab" else ways)  # what Google is asked
             items.append(x)
     return items

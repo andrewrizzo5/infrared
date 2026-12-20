@@ -70,7 +70,7 @@ main{padding:0 clamp(16px,2.4vw,36px)}
 .row[aria-pressed=true]{box-shadow:inset 8px 0 0 var(--ink)}
 .row .n{font-weight:800;font-size:24px;letter-spacing:-.04em;padding-left:18px;font-variant-numeric:tabular-nums}
 .row .w{display:grid;gap:1px;min-width:0}
-.row b{font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.row b{text-wrap:balance;font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
 .row small{font-size:14px}
 .row .s{text-align:right;font-variant-numeric:tabular-nums;display:grid;padding:3px 8px;min-width:92px}
 .row .s strong{font-size:19px;line-height:1.2}

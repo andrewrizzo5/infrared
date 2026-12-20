@@ -1,4 +1,4 @@
-"""Build what the website reads: site/data/latest.json, plus one file per country for its states and cities."""
+"""Build what the website reads: site/data/latest.json, plus one file per country for its states and metro areas."""
 import json, os, re, time
 from datetime import datetime, timezone
 
@@ -91,7 +91,7 @@ def build(site=os.path.join(ROOT, "site", "data")):
                     data["months"].setdefault(m, {})[kind] = dict(sorted(s.items(), key=lambda x: -x[1])[:25])
     data["change"] = {r: {i: p for i, p in c.items() if p is not None} for r, c in data["change"].items()}
 
-    # States, provinces, metros and cities: names go in the main file, rankings in one file per country.
+    # States, provinces and US metro areas: names go in the main file, rankings in one file per country.
     for f in sorted(os.listdir(RAW)) if os.path.isdir(RAW) else []:
         m = re.fullmatch(r"([A-Z]{2})-(%s)\.json" % "|".join(KINDS), f)
         if not m or m[2] != KINDS[0] and os.path.exists(os.path.join(RAW, "%s-%s.json" % (m[1], KINDS[0]))):

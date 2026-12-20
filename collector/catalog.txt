@@ -11,7 +11,7 @@
 [sku]
 Air Force 1 "Triple White" | CW2288-111 | white air force 1 + white air forces + triple white air force + white af1 + all white air force | Nike
 Air Force 1 "Triple Black" | CW2288-001 | black air force 1 + black air forces + triple black air force + black af1 | Nike
-Travis Scott x Air Force 1 "GTA 6" | JJ7604-001, JJ7602-100 | travis scott gta + gta 6 shoes + gta 6 sneakers + gta air force + gta 6 nike + travis scott air force 1 + travis scott air force one + travis scott af1 + rockstar air force | Nike
+Travis Scott x Air Force 1 "GTA 6" | JJ7604-001, JJ7602-100 | travis scott gta + travis scott air force + travis scott af1 + gta air force + gta shoes + gta nike + gta 6 sneakers + rockstar air force + travis scott air force 1 + travis scott air force one + travis scott gta6 + gta6 shoes + gta 6 af1 | Nike
 Air Jordan 11 "Space Jam" | CT8012-900 | jordan 11 space jam + jordan 11s space jam + space jam 11 + space jam 11s + jordan space jam + jordan space jams | Jordan
 Air Jordan 4 "Bred" | FV5029-001 | jordan 4 bred + jordan 4s bred + bred 4 + bred 4s + aj4 bred | Jordan
 Air Jordan 4 "Pink Thunder" | HV0823-001 | jordan 4 pink thunder + pink thunder 4 + pink thunder 4s + pink thunder jordan | Jordan
@@ -181,7 +181,7 @@ Saucony Endorphin Speed | endorphin speed | Saucony
 Mizuno Wave Rider | wave rider | Mizuno
 Curry | curry shoes + steph curry shoes | Under Armour
 Crocs Echo | crocs echo | Crocs
-Timberland 6-Inch Boot | timberland 6 inch + timberland boots | Timberland
+Timberland Boots | timberland 6 inch + timberland boots | Timberland
 Clarks Wallabee | wallabee + wallabees | Clarks Originals
 Nike Mind 001 | nike mind + mind 001 | Nike
 Adidas Ballerina | adidas ballerina + adidas ballet | Adidas
@@ -198,7 +198,7 @@ Supreme | supreme | 2026-10 Supreme x Nike Air Force 1 Low “Snow Camo” Relea
 Skims (Kim Kardashian) | nike skims + nikeskims | 2026-11 NikeSKIMS Unveils Hiking Boot and Running Shoe for 2027 | https://www.sneakerfiles.com/nikeskims-footwear-2027/
 Jacquemus | jacquemus | 2026-09 The Jacquemus x Nike Moon Shoe “Emerald Rise” Is Out Now | https://hypebeast.com/2026/12/jacquemus-nike-moon-shoe-emerald-rise-hv8547-300-release-info/
 Fear of God (Jerry Lorenzo) | fear of god + jerry lorenzo | 2026-05 The Last adidas x Fear Of God Athletics Sneaker Just Dropped | https://sneakernews.com/2026/05/04/adidas-fear-of-god-athletics-iii-cinder/
-Stüssy | stussy | 2025-10 Stüssy x Nike Baltoro Collection Dropping October 10th | https://sneakernews.com/2025/10/06/stussy-nike-baltoro-2025/
+Stüssy | stussy -chris | 2025-10 Stüssy x Nike Baltoro Collection Dropping October 10th | https://sneakernews.com/2025/10/06/stussy-nike-baltoro-2025/
 Aimé Leon Dore (Teddy Santis) | aime leon dore + teddy santis | 2026-12 Aimé Leon Dore’s Horween Leather New Balance 993 Capsule Drops On December 4th | https://sneakernews.com/2026/12/02/aime-leon-dore-new-balance-993-holiday-2026/
 A Ma Maniére | ma maniere | 2026-12 A Ma Maniére Turns Up the Saturation on a Six-Pair Nike Air Force 1 Low Pack | https://hypebeast.com/2026/12/a-ma-maniere-nike-air-force-1-low-collab-io1543-200-release-info/
 Salehe Bembury | salehe bembury | 2026-08 Salehe Bembury x PUMA’s New Fusion: the Velum 2 | https://hypebeast.com/2026/12/salehe-bembury-puma-velum-2-release-date-info/
@@ -238,7 +238,7 @@ Palace | palace adidas + palace nike + palace skateboards | 2026-09 Palace x Nik
 Bape | bape + bape adidas + bape crocs | 2026-06 BAPE x adidas Adizero EVO SL Releases June 2026 | https://www.sneakerfiles.com/bape-adidas-adizero-evo-sl/
 Levi's | levis jordan + levis nike + levis new balance | 2026-02 The Levi’s x Air Jordan 3 “Indigo” Releases On February 25th | https://sneakernews.com/2026/02/18/jordan-3-levis/
 Lego | lego nike + lego adidas + lego crocs | 2026-06 LEGO x Nike Dunk Low “Bright Concord” Releases June 2026 | https://www.sneakerfiles.com/lego-nike-dunk-low-bright-concord/
-Pokémon | pokemon | 2026-11 Pokémon and Crocs Celebrate 30th Anniversary With Pikachu, Gengar, and Jigglypuff | https://hypebeast.com/2026/12/pokemon-crocs-classic-clogs-30th-anniversary-pikachu-gengar-jigglypuff-collaboration-release-info/
+Pokémon | pokemon -cards | 2026-11 Pokémon and Crocs Celebrate 30th Anniversary With Pikachu, Gengar, and Jigglypuff | https://hypebeast.com/2026/12/pokemon-crocs-classic-clogs-30th-anniversary-pikachu-gengar-jigglypuff-collaboration-release-info/
 Westside Gunn | westside gunn | 2026-12 Westside Gunn’s Saucony Paramount Max Is Inspired By His Wrestling Promotion | https://sneakernews.com/2026/12/15/westside-gunn-saucony-paramount-max/
 Satoshi Nakamoto | satoshi nakamoto | 2026-10 Satoshi Nakamoto x Vans Era “Gems” Launches On October 16th | https://sneakernews.com/2026/10/14/satoshi-nakamoto-vans-otw-era-95-gems-vn00114esn0/
 Song for the Mute | song for the mute | 2026-09 Song for the Mute and adidas Originals Revisit Heritage Icons for FW26 | https://hypebeast.com/2026/12/song-for-the-mute-adidas-originals-samba-og-sftm-010-sl-72-pro-sftm-011-first-look-release-info/
@@ -259,7 +259,7 @@ Nigo | nigo + human made adidas + human made nike | 2026-10 Nike Brings Together
 Eminem | eminem | 2026-08 Eminem x Air Jordan 4 “Encore” Releases May 2027 | https://www.sneakerfiles.com/eminem-air-jordan-4-encore-2027/
 Thom Browne | thom browne asics + thom browne | 2026-02 Thom Browne’s Third And Final ASICS GEL-Kayano 14 Drops Today | https://sneakernews.com/2026/02/09/thom-browne-asics-gel-kayano-14/
 Hello Kitty | hello kitty | 2024-09 Hello Kitty’s Big Red Bow Replaces The Stripes On The adidas Superstar | https://sneakernews.com/2024/09/25/hello-kitty-adidas-superstar-if4399-release-date/
-Swarovski | swarovski nike + swarovski jordan + swarovski | 2026-11 First Look At The Nike Ja 4 “Swarovski” | https://sneakernews.com/2026/11/27/nike-ja-4-swarovski/
+Swarovski | swarovski -necklace -bracelet -ring -watch | 2026-11 First Look At The Nike Ja 4 “Swarovski” | https://sneakernews.com/2026/11/27/nike-ja-4-swarovski/
 Sean Wotherspoon | sean wotherspoon | 2026-10 Sean Wotherspoon and Mizuno Sportstyle Unveil Wave MG4 LS SW Capsule | https://hypebeast.com/2026/12/sean-wotherspoon-mizuno-sportstyle-wave-mg4-ls-sw-collaboration-release-info/
 
 [brand]

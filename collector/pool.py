@@ -28,7 +28,7 @@ def matcher(items):
     phrases = {k: [] for k in ("sku", "collab", "model")}
     for x in items:
         if x["kind"] in phrases:
-            for p in x["query"].split("+"):
+            for p in x["ways"]:
                 if words(p):
                     phrases[x["kind"]].append((words(p), x))
 

@@ -26,7 +26,8 @@ function scores(kind = S.kind, t = S.t, r = S.r) {
   const set = isMonth(t) ? (r === 'WW' ? D.months[t] : null) : (D.scores[t] || {})[r];
   return set && set[kind] || null;
 }
-const ranked = s => Object.entries(s || {}).filter(([i]) => byId[i]).sort((a, b) => b[1] - a[1]);
+// Below 1 out of 100 the order is rounding noise, so those are not ranked.
+const ranked = s => Object.entries(s || {}).filter(([i, v]) => byId[i] && v >= 1).sort((a, b) => b[1] - a[1]);
 
 // ---- state, kept in the address so any view can be shared
 function readHash() {
@@ -125,7 +126,7 @@ function placeBox(input, pick) {
       const id = closest(g), exact = id !== 'WW' && plain(info(id).n) === plain(g.name);
       if (opts.some(o => o.name === name || exact && o.id === id) || opts.length >= 10) continue;
       const inside = id !== 'WW' && info(id).t === 'dma' && plain(info(id).n).includes(plain(g.name));
-      opts.push({id, name, kind:'', why:exact || inside ? '' : `We don't have enough searches to rank ${g.name} on its own yet. Showing ${id === 'WW' ? 'the whole world' : label(id)}.`});
+      opts.push({id, name, kind:'', why:exact || inside ? '' : `Google doesn't give shoe rankings for ${g.name} on its own. Showing ${id === 'WW' ? 'the whole world' : label(id)}, the closest area we have.`});
     }
     if (!list.hidden || document.activeElement === input) draw(opts.length ? '' : failed ? 'Place search is unavailable right now. Try a country name.' : 'No place by that name. Check the spelling.');
   };
@@ -216,7 +217,9 @@ function drawDetail() {
   box.append(el('h3', {textContent:i.name}));
   if (i.kind === 'sku') box.append(el('p', {textContent:`Style code${i.codes.length > 1 ? 's' : ''}: ${i.codes.join(', ')}`}));
   if (i.proof) box.append(el('p', {}, 'Latest reported collab: ', el('a', {href:i.link, target:'_blank', rel:'noopener', textContent:i.proof.replace(/^\S+ /, '')})));
-  const ways = i.query.split(' + '); box.append(el('p', {textContent:`Counts searches for ${ways.join(', ')}.`}));
+  const said = i.query.split(' '), left = [...new Set(said.filter(w => w[0] === '-').map(w => w.slice(1)))];
+  const ways = said.filter(w => w[0] !== '-').join(' ').split(' + ');
+  box.append(el('p', {textContent:`Counts searches for ${ways.join(', ')}${left.length ? ', leaving out ones that mention ' + left.join(', ') : ''}.`}));
   for (const [r, kinds] of Object.entries(D.scores[t] || {})) {
     if (!isCountry(r) || !kinds[i.kind]) continue;
     const list = ranked(kinds[i.kind]), n = list.findIndex(x => x[0] === focus); if (n >= 0) out.push({r, n:n + 1, of:list.length});

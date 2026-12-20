@@ -1,6 +1,6 @@
 # INFRARED
 
-A free public website that charts the most Googled sneaker SKUs, models, collaborators and brands, for any place you type, from worldwide down to cities. It uses no API key, no paid service and no credit card.
+A free public website that charts the most Googled sneaker SKUs, models, collaborators and brands, worldwide, by country, by state or province, and by US metro area. Type any city to get the closest area. It uses no API key, no paid service and no credit card.
 
 ## See it on your Mac
 
@@ -48,7 +48,7 @@ Run the tests with `python3 -m unittest tests/test_rank.py`.
 
 - The index is relative (top item = 100). Google does not offer free exact search counts.
 - The free data comes from the same public addresses the Google Trends website uses. They are undocumented, so Google can change or block them without notice, and has not approved this use. Google's official Trends API is invite-only; apply at https://developers.google.com/search/apis/trends. If you are accepted, only `trends.py` needs replacing.
-- The 24-hour chart is worldwide only. States, provinces, metros and cities are 30-day only, for the countries in `DEEP` in `collector/collect.py`.
+- The 24-hour chart is worldwide only. Google returns blank data for single cities. States, provinces and US metro areas are 30-day only, for the countries in `DEEP` in `collector/collect.py`.
 - Asking Google too quickly earns a block that can last hours. The collector waits 20 seconds between requests and stops at the first refusal. Please keep it that way.
 - Every SKU code was checked against sneaker press or retailer pages, and every collaborator has a linked source. New entries should meet the same bar.
 - Errors add up lower in each chart, so treat close ranks near the bottom as ties.
