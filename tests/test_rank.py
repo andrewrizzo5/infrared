@@ -1,7 +1,7 @@
 import os, sys, random, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "collector"))
 from rank import add_tail, batches, chain, change, merge, to_index
-from build import rising_rows
+from build import current, rising_rows
 from pool import pool, matcher
 from catalog import load
 
@@ -140,6 +140,12 @@ class Rank(unittest.TestCase):
 
     def test_tail_joins_the_same_scale(self):
         self.assertEqual(add_tail({"a": 50, "b": 10}, {"a": 5, "b": 1, "c": 0.5, "d": 0}), {"a": 50, "b": 10, "c": 5})
+
+    def test_reworded_measurements_are_dropped(self):
+        both = {"a": 5, "b": 1, "gone": 2}
+        r = {"query": {"a": "old", "b": "same", "gone": "x"}, "world": both, "series": both, "regions": {"US": both}}
+        got = current(r, {"a": "new", "b": "same"})
+        self.assertEqual((got["world"], got["series"], got["regions"]["US"]), ({"b": 1},) * 3)
 
     def test_catalog_loads(self):
         self.assertGreater(len(load()), 200)

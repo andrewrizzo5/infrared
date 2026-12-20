@@ -41,10 +41,22 @@ def rising_rows(rows):
             if not BLOCK.search(q) and (seed != "" or SHOE.search(q))]
 
 
+def current(r, wording):
+    """Keep only what is still tracked and was measured with the wording used today."""
+    asked = r.get("query", {})
+    keep = lambda s: {i: v for i, v in s.items() if i in wording and asked.get(i, wording[i]) == wording[i]}
+    return {**r, "world": keep(r["world"]), "series": keep(r["series"]),
+            "regions": {c: keep(s) for c, s in r["regions"].items()}}
+
+
 def build(site=os.path.join(ROOT, "site", "data")):
     items = load()
-    valid = {x["id"] for x in items}
-    keep = lambda s: {i: v for i, v in s.items() if i in valid}
+    wording = {x["id"]: x["query"] for x in items}
+
+    def ranking(name):
+        r = _read(name)
+        return r and current(r, wording)
+
     with open(os.path.join(ROOT, "collector", "places.json"), encoding="utf-8") as f:
         places = json.load(f)  # every country, state, province and US metro Google recognizes
     data = {"items": items, "places": places, "updated": {}, "scores": {}, "series": {}, "times": {},
@@ -52,20 +64,20 @@ def build(site=os.path.join(ROOT, "site", "data")):
 
     for job in ("7d", "30d", "12m"):
         for kind in KINDS:
-            r = _read("%s-%s.json" % (job, kind))
+            r = ranking("%s-%s.json" % (job, kind))
             if not r:
                 continue
             if job == "30d" and kind == "model":  # every other model, from the quick screening pass
-                r["world"] = add_tail(r["world"], {i: e["v"] for i, e in (_read("scan.json") or {}).items()})
+                r["world"] = add_tail(r["world"], {i: e["v"] for i, e in (_read("scan.json") or {}).items()
+                                                  if e["q"] == wording.get(i)})
             data["updated"][job] = min(data["updated"].get(job, 1 << 60), r["updated"])
             for c, s in [("WW", r["world"])] + list(r["regions"].items()):
-                s = keep(s)
                 if len(s) >= (1 if c == "WW" else MIN_ITEMS):
                     data["scores"].setdefault(job, {}).setdefault(c, {})[kind] = to_index(s)
                     if c != "WW":
                         data["places"].setdefault(c, {"n": r["names"][c]["n"], "t": "country"})
             # One shared scale per kind, so lines can be compared with each other.
-            series, t = keep(r["series"]), r["times"]
+            series, t = r["series"], r["times"]
             size = 4 if job == "7d" else 1
             binned = {i: _bin(v, size) for i, v in series.items()}
             top = max((max(v) for v in binned.values() if v), default=0) or 1
@@ -100,9 +112,8 @@ def build(site=os.path.join(ROOT, "site", "data")):
             continue
         local = {}
         for kind in KINDS:
-            r = _read("%s-%s.json" % (m[1], kind))
+            r = ranking("%s-%s.json" % (m[1], kind))
             for c, s in (r or {"regions": {}})["regions"].items():
-                s = keep(s)
                 if len(s) >= MIN_ITEMS:
                     local.setdefault(c, {})[kind] = to_index(s)
                     data["places"].setdefault(c, r["names"][c])

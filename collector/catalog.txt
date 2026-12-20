@@ -93,7 +93,7 @@ Timberland 6-Inch "Wheat" | 10061 | timberland wheat + wheat timberlands + wheat
 Nike Air Force 1 Low '07 | air force 1 -high -mid -shadow -jordan + air force one + air forces + af1 | Nike
 Skechers Hands Free Slip-ins | skechers slip ins | Skechers
 Nike Dunk Low | dunk low -sb -pro + nike dunks low | Nike
-Nike Force 1 Low (Kids) | nike force 1 low | Nike
+Nike Force 1 Low (Kids) | nike force 1 -air | Nike
 Air Jordan 1 Low | jordan 1 low -og -golf -travis + aj1 low | Jordan
 Nike Air Max 90 | air max 90 + airmax 90 + am90 | Nike
 Air Jordan 4 | jordan 4 -rm -golf + jordan 4s + aj4 | Jordan
@@ -195,7 +195,7 @@ Nike Air Foamposite Pro | foamposite pro | Nike
 Reebok Instapump Fury 94 | instapump fury | Reebok
 Nike Air Max Dn | air max dn -dn8 + airmax dn | Nike
 Skechers D'Lites | skechers d'lites + skechers dlites | Skechers
-Puma Deviate Nitro 4 | deviate nitro 4 | Puma
+Puma Deviate Nitro 4 | deviate nitro 4 -elite | Puma
 Nike Air Max Tailwind IV | air max tailwind iv + air max tailwind 4 | Nike
 Nike Kobe 8 Protro | kobe 8 | Nike
 Puma Mostro | puma mostro | Puma
@@ -222,7 +222,7 @@ Nike Kyrie 7 | kyrie 7 | Nike
 Jordan Spizike Low | spizike low | Jordan
 adidas Yung-1 | yung 1 | adidas
 New Balance 1500 | new balance 1500 + nb 1500 | New Balance
-Nike Air Max 96 | air max 96 | Nike
+Nike Air Max 96 | air max 96 -dt | Nike
 Air Jordan 1 Brooklyn | jordan 1 brooklyn | Jordan
 Air Jordan 35 | jordan 35 | Jordan
 Nike Kobe 11 Elite | kobe 11 | Nike
@@ -312,7 +312,7 @@ adidas Rivalry Low | rivalry low | adidas
 Yeezy Slide | yeezy slide + yeezy slides | Yeezy
 New Balance 998 | new balance 998 + nb 998 | New Balance
 Vans Authentic | vans authentic | Vans
-adidas Adizero SL | adizero sl -2 | adidas
+adidas Adizero SL | adizero sl -2 -evo | adidas
 Nike Air Max 2 Light | air max2 light + air max 2 light | Nike
 Nike Air Max Excee | air max excee | Nike
 Nike LeBron 7 | lebron 7 | Nike
@@ -470,7 +470,7 @@ New Balance 5740 | new balance 5740 + nb 5740 | New Balance
 New Balance 920 | new balance 920 + nb 920 | New Balance
 Asics Gel-Kayano 12 | kayano 12 -12.1 | Asics
 Puma Fast-R Nitro Elite 3 | fast-r nitro elite 3 + fast-r 3 | Puma
-Crocs Classic Clog | crocs classic clog + classic crocs | Crocs
+Crocs Classic Clog | crocs classic clog + classic crocs -lined -fuzzy | Crocs
 Nike Air Max Flyknit Racer | air max flyknit racer | Nike
 Nike Air Liquid Max | air liquid max + liquid max | Nike
 Nike Air Max 1000 | air max 1000 | Nike
@@ -498,7 +498,7 @@ Vans Premium Old Skool 36 | old skool 36 | Vans
 Saucony ProGrid Triumph 4 | progrid triumph | Saucony
 Skechers GO RUN Elevate | go run elevate | Skechers
 Under Armour Curry 1 | curry 1 | Under Armour
-Asics Metaspeed Sky+ | metaspeed sky+ + metaspeed sky plus | Asics
+Asics Metaspeed Sky+ | metaspeed sky plus | Asics
 Inov8 TrailFly | inov8 trailfly | Inov8
 Nike Air Max 1 '87 | air max 1 87 | Nike
 Nike Air Max Pulse | air max pulse | Nike
@@ -572,7 +572,7 @@ Jordan DMSN 95 | jordan dmsn + dmsn 95 | Jordan
 Jordan Luka 4 | luka 4 | Jordan
 adidas Tokyo | adidas tokyo | adidas
 adidas Aloha Super | aloha super | adidas
-adidas Adizero SL2 | adizero sl2 + adizero sl 2 | adidas
+adidas Adizero SL2 | adizero sl2 -evo + adizero sl 2 -evo | adidas
 Asics Gel-NYC | gel nyc -2 -55 -utility | Asics
 Puma ForeverRun Nitro 2 | foreverrun nitro 2 | Puma
 On Cloudmonster Hyper | cloudmonster hyper | On
@@ -902,7 +902,7 @@ Hoka Zinal 2 | zinal | Hoka
 Saucony Endorphin Speed 3 | endorphin speed 3 | Saucony
 Saucony Kinvara 14 | kinvara 14 | Saucony
 Mizuno Wave Rebellion Flash 3 | rebellion flash | Mizuno
-Merrell Moab 2 | moab 2 | Merrell
+Merrell Moab 2 | moab 2 -speed | Merrell
 Salomon Pulsar Trail | pulsar trail | Salomon
 Skechers Aero Elite | aero elite skechers | Skechers
 Topo Athletic Ultrafly 5 | topo ultrafly | Topo Athletic
@@ -1544,7 +1544,7 @@ Vans Rowley XLT | rowley xlt | Vans
 Vans Mary Jane | vans mary jane | Vans
 Salomon XT-Slate | xt-slate | Salomon
 Salomon XT-Rush 2 | xt-rush | Salomon
-Salomon ACS+ OG | acs+ og | Salomon
+Salomon ACS+ OG | salomon acs | Salomon
 Salomon RX Moc | rx moc | Salomon
 Salomon RX Slide | rx slide | Salomon
 Salomon Speedcross 3 | speedcross 3 | Salomon

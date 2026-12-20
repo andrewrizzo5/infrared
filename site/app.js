@@ -260,8 +260,7 @@ async function show() {
 }
 function cover() {
   $('tool').hidden = true; $('cover').hidden = false;
-  const t = D.scores['7d'] ? '7d' : '30d';
-  $('leaders').replaceChildren(...Object.entries(KINDS).map(([k, [, one]]) => { const a = ranked(scores(k, t, 'WW'))[0];
+  $('leaders').replaceChildren(...Object.entries(KINDS).map(([k, [, one]]) => { const t = D.scores['7d']?.WW?.[k] ? '7d' : '30d', a = ranked(scores(k, t, 'WW'))[0];
     return el('button', {onclick:() => go({kind:k, t, r:'WW'})}, el('span', {textContent:a ? `Top ${one} ${t === '7d' ? 'this week' : 'this month'}` : KINDS[k][0]}), el('b', {textContent:a ? byId[a[0]].name : 'Coming soon'})); }));
 }
 function csv() {

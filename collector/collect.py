@@ -165,7 +165,7 @@ def run_ranking(t, job, kind, items, stop):
         part["done"].append([ids, times, rows, places])
         write(path, part)
     out = merge([tuple(d) for d in part["done"]])
-    out["updated"], out["asked"] = int(time.time()), sorted(query)
+    out["updated"], out["asked"], out["query"] = int(time.time()), sorted(query), query
     write(os.path.join(RAW, "%s-%s.json" % (job, kind)), out)
     os.remove(path)
 
