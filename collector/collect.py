@@ -24,15 +24,16 @@ HOUR = 3600
 # Countries broken down into states or provinces (and metro areas in the US), most useful first.
 # Google lists cities too, but returns them blank, even for "nike" across the whole UK.
 DEEP = ["US", "CA", "GB", "AU", "FR", "DE", "IT", "ES", "JP", "BR", "MX", "PH", "IN", "NL", "ZA"]
+# Refresh times sit half a day under 1, 3 and so on, so a nightly run always finds them due.
 # name: (Google time window, geography, include the time series?, refresh after this many hours, breakdowns)
 JOBS = {
-    "7d": ("now 7-d", "", True, 22, ("COUNTRY",)),
-    "30d": ("today 1-m", "", True, 24 * 3, ("COUNTRY",)),
+    "7d": ("now 7-d", "", True, 14, ("COUNTRY",)),
+    "30d": ("today 1-m", "", True, 24 * 3 - 12, ("COUNTRY",)),
     "12m": ("today 12-m", "", True, 24 * 14, ("COUNTRY",)),
 }
 for _c in DEEP:
     JOBS[_c] = ("today 1-m", _c, False, 24 * 30, ("REGION", "DMA") if _c == "US" else ("REGION",))
-RISING_HOURS = 24 * 3
+RISING_HOURS = 24 * 3 - 12
 # There are far too many exact models to compare them all carefully, so each gets one quick look next to a steady
 # seller, and only the most searched go on to the careful, chained ranking.
 ANCHOR = "model:adidas-stan-smith"
