@@ -100,7 +100,7 @@ function placeBox(input, pick) {
   const list = el('div', {className:'options', hidden:true, id:input.id + 'List'}); list.setAttribute('role', 'listbox');
   input.after(list);
   for (const [k, v] of Object.entries({role:'combobox', 'aria-autocomplete':'list', 'aria-expanded':'false', 'aria-controls':list.id})) input.setAttribute(k, v);
-  let opts = [], at = -1, turn = 0, timer;
+  let opts = [], at = -1, turn = 0, timer, busy = null;
   const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); };
   const mark = n => { at = n; [...list.querySelectorAll('[role=option]')].forEach((o, i) => { o.setAttribute('aria-selected', i === n); if (i === n) { input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({block:'nearest'}); } }); };
   const draw = (message = '') => {
@@ -110,7 +110,7 @@ function placeBox(input, pick) {
   const choose = o => { turn++; clearTimeout(timer); close(); input.blur(); pick(o.id, o.why || ''); };
   const search = async () => {
     const text = input.value.trim(), mine = ++turn;
-    opts = text ? known(text).map(x => ({id:x.id, name:label(x.id), kind:TYPE[x.p.t] || ''})) : [{id:'WW', name:'Worldwide', kind:''}];
+    opts = text ? known(text).map(x => ({id:x.id, name:label(x.id), kind:TYPE[x.p.t] || '', sure:!x.s})) : [{id:'WW', name:'Worldwide', kind:''}];
     draw(text.length > 1 && !opts.length ? 'Searching…' : '');
     if (text.length < 2) return;
     clearTimeout(timer);
@@ -119,26 +119,33 @@ function placeBox(input, pick) {
     let failed = false;
     const found = await lookUp(text.split(',')[0]).catch(() => { failed = true; return []; });
     if (mine !== turn) return;
-    const rest = plain(text.split(',').slice(1).join(' '));
+    const rest = plain(text.split(',').slice(1).join(' ')), asked = plain(text.split(',')[0]), exactly = [];
     for (const g of found) {
       const name = [g.name, g.admin1, g.country].filter((x, i, a) => x && x !== a[i - 1]).join(', ');
       if (rest && !plain(name).includes(rest)) continue;
       const id = closest(g), exact = id !== 'WW' && plain(info(id).n) === plain(g.name);
       if (opts.some(o => o.name === name || exact && o.id === id) || opts.length >= 10) continue;
       const inside = id !== 'WW' && info(id).t === 'dma' && plain(info(id).n).includes(plain(g.name));
-      opts.push({id, name, kind:'', why:exact || inside ? '' : `Google doesn't give shoe rankings for ${g.name} on its own. Showing ${id === 'WW' ? 'the whole world' : label(id)}, the closest area we have.`});
+      (plain(g.name) === asked ? exactly : opts).push({id, name, kind:'', why:exact || inside ? '' : `Google doesn't give shoe rankings for ${g.name} on its own. Showing ${id === 'WW' ? 'the whole world' : label(id)}, the closest area we have.`});
     }
+    // A city with exactly this name beats a district that merely starts with it.
+    opts = [...opts.filter(o => o.sure), ...exactly, ...opts.filter(o => !o.sure)];
     if (!list.hidden || document.activeElement === input) draw(opts.length ? '' : failed ? 'Place search is unavailable right now. Try a country name.' : 'No place by that name. Check the spelling.');
   };
-  input.oninput = search;
+  // Return pressed before the lookup finished: wait for it unless the choice is already certain.
+  const settleOn = async () => {
+    if (busy && !(opts[at] && opts[at].sure) && at < 1) await busy;
+    if (opts[at] && input.value.trim()) choose(opts[at]); else if (!input.value.trim()) pick('WW', '');
+  };
+  input.oninput = () => { const mine = busy = search().finally(() => { if (busy === mine) busy = null; }); };
   input.onfocus = () => { input.select(); if (!input.value) search(); };
   input.onblur = () => setTimeout(() => { close(); if (input.id === 'place') input.value = label(S.r); }, 120);
   input.onkeydown = e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (opts.length) mark((at + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length); }
-    else if (e.key === 'Enter') { e.preventDefault(); if (opts[at] && !list.hidden) choose(opts[at]); else if (!input.value.trim()) pick('WW', ''); }
+    else if (e.key === 'Enter') { e.preventDefault(); settleOn(); }
     else if (e.key === 'Escape') close();
   };
-  return () => opts[at] && input.value.trim() ? choose(opts[at]) : pick('WW', '');
+  return settleOn;
 }
 
 // ---- charts
