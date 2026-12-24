@@ -13,5 +13,9 @@ publish() {
   git remote get-url origin >/dev/null 2>&1 || { echo "Not connected to GitHub yet, so nothing was published."; return 0; }
   git add data site/data
   git diff --cached --quiet || git commit -q -m "Update search data"
-  git push -q && echo "Published $(date)"
+  for try in 1 2 3 4 5 6; do  # the connection may be down for a moment
+    git push -q && { echo "Published $(date)"; return 0; }
+    sleep "${PUSH_WAIT:-30}"
+  done
+  echo "Could not publish. The next run tries again."; return 1
 }

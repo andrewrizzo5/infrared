@@ -4,6 +4,8 @@ const $ = id => document.getElementById(id);
 const KINDS = {sku:['SKUs','SKU'], model:['Models','model'], collab:['Collaborators','collaborator'], brand:['Brands','brand']};
 const RANGES = {'24h':['Today','in the last 24 hours'], '7d':['7 days','in the last 7 days'], '30d':['30 days','in the last 30 days'], '12m':['12 months','in the last 12 months']};
 const CHANGE = {'24h':'than the 6 days before', '7d':'than the week before', '30d':'than the 4 weeks before', '12m':'in the last 13 weeks than the 13 before'};
+// Once a chart is older than this many hours, it is named by its real date instead of "today" or "last".
+const FRESH = {'24h':36, '7d':36, '30d':120, '12m':504};
 const DASH = ['', '', '7 4', '2 4'], PAGE = 20, MAX = 4;
 const S = {kind:'sku', t:'7d', r:'WW', q:''};
 let D, byId, picked = [], focus = null, shown = PAGE, why = '';
@@ -19,6 +21,7 @@ const info = r => r === 'WW' ? {n:'Worldwide', t:'world'} : D.places[r];
 const isCountry = r => info(r) && info(r).t === 'country';
 const country = r => isCountry(r) ? r : (info(r) || {}).in;
 const label = r => { const p = info(r); return !p ? r : p.in && D.places[p.in] ? `${p.n}, ${D.places[p.in].n}` : p.n; };
+const sentence = s => s[0].toUpperCase() + s.slice(1);
 const inPlace = r => r === 'WW' ? 'worldwide' : 'in ' + label(r);
 const TYPE = {country:'country', region:'state or region', dma:'metro area', city:'city', world:''};
 
@@ -26,6 +29,11 @@ function scores(kind = S.kind, t = S.t, r = S.r) {
   const set = isMonth(t) ? (r === 'WW' ? D.months[t] : null) : (D.scores[t] || {})[r];
   return set && set[kind] || null;
 }
+// When a chart was collected. States and metro areas are collected country by country.
+const madeAt = (t = S.t, k = S.kind, r = S.r) => ((D.asof || {})[r !== 'WW' && !isCountry(r) ? country(r) : isMonth(t) ? '12m' : t === '24h' ? '7d' : t] || {})[k];
+const old = (t, at) => at && Date.now() / 1000 - at > FRESH[t] * 3600;
+const onDay = at => new Date(at * 1000).toLocaleDateString('en-US', {month:'short', day:'numeric'});
+const span = (t, at) => old(t, at) ? RANGES[t][1].replace('last ', '') + ' to ' + onDay(at) : RANGES[t][1];
 // Below 1 out of 100 the order is rounding noise, so those are not ranked.
 // Models are exact shoes, so there are far more of them and their scores run smaller.
 const ranked = s => Object.entries(s || {}).filter(([i, v]) => byId[i] && v >= (byId[i].kind === 'model' ? .2 : 1)).sort((a, b) => b[1] - a[1]);
@@ -152,7 +160,7 @@ function placeBox(input, pick) {
 // ---- charts
 function drawControls() {
   $('kinds').replaceChildren(...Object.entries(KINDS).map(([k, [text]]) => { const b = el('button', {textContent:text, onclick:() => go({kind:k})}); b.setAttribute('aria-pressed', k === S.kind); return b; }));
-  $('ranges').replaceChildren(...Object.entries(RANGES).map(([t, [text]]) => { const b = el('button', {textContent:text, disabled:!scores(S.kind, t), onclick:() => go({t})}); if (b.disabled) b.title = `Not available ${inPlace(S.r)}`; b.setAttribute('aria-pressed', t === S.t); return b; }));
+  $('ranges').replaceChildren(...Object.entries(RANGES).map(([t, [text]]) => { const at = madeAt(t), b = el('button', {textContent:t === '24h' && scores(S.kind, t) && old(t, at) ? onDay(at) : text, disabled:!scores(S.kind, t), onclick:() => go({t})}); if (b.disabled) b.title = `Not available ${inPlace(S.r)}`; b.setAttribute('aria-pressed', t === S.t); return b; }));
   $('month').value = isMonth(S.t) ? S.t : '';
   if (document.activeElement !== $('place')) $('place').value = label(S.r);
 }
@@ -177,7 +185,7 @@ function drawList() {
   $('list').hidden = !hits.length; $('empty').hidden = !!hits.length;
   $('empty').textContent = q ? `Nothing in this chart matches “${S.q}”. It may have too few searches to rank.` : 'This chart has not been collected yet. Check back soon.';
   $('more').hidden = hits.length <= shown; $('more').textContent = `Show all ${hits.length}`;
-  $('headline').textContent = `Most searched ${KINDS[S.kind][0] === 'SKUs' ? 'SKUs' : KINDS[S.kind][0].toLowerCase()} ${isMonth(S.t) ? 'in ' + monthName(S.t) : RANGES[S.t][1]}, ${S.r === 'WW' ? 'worldwide' : label(S.r)}`;
+  $('headline').textContent = `Most searched ${KINDS[S.kind][0] === 'SKUs' ? 'SKUs' : KINDS[S.kind][0].toLowerCase()} ${isMonth(S.t) ? 'in ' + monthName(S.t) : span(S.t, madeAt())}, ${S.r === 'WW' ? 'worldwide' : label(S.r)}`;
 }
 function pick(id) {
   if (picked.includes(id)) picked = picked.filter(x => x !== id);
@@ -193,7 +201,7 @@ function drawTrend() {
   const key = isMonth(S.t) ? '12m' : S.t === '24h' ? '7d' : S.t;
   const times = (D.times[key] || {})[S.kind] || [], all = D.series[key] || {};
   const ids = picked.filter(i => all[i] && all[i].length === times.length);
-  $('trendSub').textContent = `Past ${RANGES[key][0]}. Pick up to ${MAX} rows to compare.`;
+  $('trendSub').textContent = `${sentence(span(key, madeAt(key, S.kind, 'WW')))}. Pick up to ${MAX} rows to compare.`;
   $('legend').replaceChildren(...picked.map(id => el('button', {title:'Remove from chart', onclick:() => pick(id)}, svgEl(`<svg width="26" height="6"><line x2="26" y1="3" y2="3" ${stroke(id)}/></svg>`), el('span', {textContent:byId[id].name + (ids.includes(id) ? '' : ' (no trend data)')}))));
   $('chart').replaceChildren();
   if (!ids.length || times.length < 2) return;
@@ -245,7 +253,7 @@ function drawRising() {
 }
 function drawCountries() {
   const t = isMonth(S.t) ? '12m' : S.t === '24h' ? '7d' : S.t;
-  $('mapSub').textContent = `${RANGES[t][1][0].toUpperCase() + RANGES[t][1].slice(1)}. A dash means too few searches to rank.`;
+  $('mapSub').textContent = `${sentence(span(t, D.updated[t]))}. A dash means too few searches to rank.`;
   const codes = Object.keys(D.scores[t] || {}).filter(isCountry).sort((a, b) => label(a).localeCompare(label(b)));
   $('countries').tBodies[0].replaceChildren(...codes.map(c => el('tr', {}, el('td', {}, el('button', {textContent:label(c), onclick:() => { go({r:c}); scrollTo(0, 0); }})),
     ...Object.keys(KINDS).map(k => { const a = ranked(D.scores[t][c][k])[0]; return el('td', {textContent:a ? byId[a[0]].name : '–'}); }))));
@@ -255,13 +263,14 @@ async function show() {
   $('cover').hidden = true; $('tool').hidden = false;
   await loadPlace(S.r);
   settle(); drawControls();
+  const at = madeAt(); $('updated').textContent = at ? `Updated ${ago(at)}` : '';
   if (!picked.length) { picked = ranked(scores()).slice(0, 3).map(x => x[0]); focus = picked[0] || null; }
   drawList(); drawTrend(); drawDetail(); drawRising(); drawCountries();
 }
 function cover() {
   $('tool').hidden = true; $('cover').hidden = false;
   $('leaders').replaceChildren(...Object.entries(KINDS).map(([k, [, one]]) => { const t = D.scores['7d']?.WW?.[k] ? '7d' : '30d', a = ranked(scores(k, t, 'WW'))[0];
-    return el('button', {onclick:() => go({kind:k, t, r:'WW'})}, el('span', {textContent:a ? `Top ${one} ${t === '7d' ? 'this week' : 'this month'}` : KINDS[k][0]}), el('b', {textContent:a ? byId[a[0]].name : 'Coming soon'})); }));
+    return el('button', {onclick:() => go({kind:k, t, r:'WW'})}, el('span', {textContent:a ? `Top ${one} ${old(t, madeAt(t, k, 'WW')) ? span(t, madeAt(t, k, 'WW')) : t === '7d' ? 'this week' : 'this month'}` : KINDS[k][0]}), el('b', {textContent:a ? byId[a[0]].name : 'Coming soon'})); }));
 }
 function csv() {
   const cell = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
@@ -273,8 +282,6 @@ function ago(ts) { const h = (Date.now() / 1000 - ts) / 3600; return h < 1 ? 'le
 
 fetch('data/latest.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async d => {
   D = d; byId = Object.fromEntries(D.items.map(i => [i.id, i]));
-  const newest = D.updated['7d'] || D.updated['30d'];
-  $('updated').textContent = newest ? `Updated ${ago(newest)}` : 'No data collected yet';
   const c = k => D.items.filter(i => i.kind === k).length;
   $('count').textContent = `We follow ${c('sku')} SKUs, ${c('model')} models, ${c('collab')} collaborators and ${c('brand')} brands.`;
   const thisMonth = new Date(D.built * 1000).toISOString().slice(0, 7);

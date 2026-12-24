@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from build import build
 from catalog import KINDS, LIMIT, load
 from rank import batches, merge
-from trends import RateLimited, Trends
+from trends import RateLimited, Trends, Unreachable
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
@@ -225,6 +225,9 @@ def main():
     except RateLimited as e:
         print("Google is limiting requests (%s). Progress is saved; try again in a few hours." % e)
         code = 3
+    except Unreachable as e:
+        print("Could not reach Google (%s). Progress is saved; try again soon." % e)
+        code = 4
     build()
     print("Finished: %d requests in %.0f min" % (t.requests, (time.time() - began) / 60))
     return code

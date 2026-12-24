@@ -147,6 +147,35 @@ class Rank(unittest.TestCase):
         got = current(r, {"a": "new", "b": "same"})
         self.assertEqual((got["world"], got["series"], got["regions"]["US"]), ({"b": 1},) * 3)
 
+    def test_dropped_connections_are_retried(self):
+        import http.client
+        import trends
+        class Page:
+            def read(self):
+                return b')]}\'{"ok": 1}'
+        def client(answers):
+            t = trends.Trends(gap=0, log=lambda m: None)
+            class Opener:
+                def open(self, url, timeout):
+                    a = answers.pop(0)
+                    if isinstance(a, Exception):
+                        raise a
+                    return a
+            t._connect = lambda: setattr(t, "opener", Opener())
+            return t
+        real, trends.time.sleep = trends.time.sleep, lambda s: None
+        try:
+            t = client([ConnectionResetError(54, "reset"), http.client.IncompleteRead(b""), Page()])
+            self.assertEqual(t._get("x", {}), {"ok": 1})
+            with self.assertRaises(trends.Unreachable):
+                client([ConnectionResetError(54, "reset")] * 3)._get("x", {})
+            t = client([trends.urllib.error.HTTPError("u", 429, "slow down", {}, None), Page()])
+            with self.assertRaises(trends.RateLimited):
+                t._get("x", {})
+            self.assertEqual(t.requests, 1)  # a refusal is never retried
+        finally:
+            trends.time.sleep = real
+
     def test_catalog_loads(self):
         self.assertGreater(len(load()), 200)
 

@@ -1,12 +1,19 @@
 """Small, polite client for the public Google Trends endpoints. Standard library only, no key."""
-import http.cookiejar, json, socket, time, urllib.error, urllib.parse, urllib.request
+import http.client, http.cookiejar, json, time, urllib.error, urllib.parse, urllib.request
 
 BASE = "https://trends.google.com/trends/api/"
 FOOTWEAR = 697  # Google Trends category: Shopping > Apparel > Footwear
 
 
 class RateLimited(Exception):
-    """Google asked us to slow down and kept asking. Stop and try again later."""
+    """Google asked us to slow down. Stop and try again much later."""
+
+
+class Unreachable(Exception):
+    """No usable answer after several tries, usually because the connection is down. Try again soon."""
+
+
+DROPPED = (OSError, http.client.HTTPException)  # timeouts, resets and half-finished answers
 
 
 class Trends:
@@ -20,7 +27,7 @@ class Trends:
         self.opener.addheaders = [("User-Agent", "Mozilla/5.0"), ("Accept-Language", "en-US")]
         try:  # public RSS feed; sets the ordinary session cookie
             self.opener.open("https://trends.google.com/trending/rss?geo=US", timeout=20).read()
-        except (urllib.error.URLError, socket.timeout):
+        except DROPPED:
             pass
 
     def _get(self, path, params):
@@ -40,15 +47,16 @@ class Trends:
                 if e.code != 429 and e.code < 500:
                     raise
                 why, limited = "HTTP %d" % e.code, e.code == 429
-            except (urllib.error.URLError, socket.timeout, ValueError) as e:
+            except DROPPED + (ValueError,) as e:
                 why, limited = type(e).__name__, False
-            if limited or attempt == self.retries:  # never push back when Google says stop
-                break
+            if limited:  # never push back when Google says stop
+                raise RateLimited(why)
+            if attempt == self.retries:
+                raise Unreachable(why)
             wait = 5 * (attempt + 1)
             self.log("  %s from Google, waiting %ds" % (why, wait))
             time.sleep(wait)
             self.opener = None
-        raise RateLimited(why)
 
     def _widgets(self, terms, when, geo):
         req = {"comparisonItem": [{"keyword": t, "geo": geo, "time": when} for t in terms],

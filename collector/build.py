@@ -60,7 +60,7 @@ def build(site=os.path.join(ROOT, "site", "data")):
     with open(os.path.join(ROOT, "collector", "places.json"), encoding="utf-8") as f:
         places = json.load(f)  # every country, state, province and US metro Google recognizes
     data = {"items": items, "places": places, "updated": {}, "scores": {}, "series": {}, "times": {},
-            "change": {}, "months": {}, "rising": {}}
+            "change": {}, "months": {}, "rising": {}, "asof": {}}
 
     for job in ("7d", "30d", "12m"):
         for kind in KINDS:
@@ -70,6 +70,7 @@ def build(site=os.path.join(ROOT, "site", "data")):
             if job == "30d" and kind == "model":  # every other model, from the quick screening pass
                 r["world"] = add_tail(r["world"], {i: e["v"] for i, e in (_read("scan.json") or {}).items()
                                                   if e["q"] == wording.get(i)})
+            data["asof"].setdefault(job, {})[kind] = r["updated"]
             data["updated"][job] = min(data["updated"].get(job, 1 << 60), r["updated"])
             for c, s in [("WW", r["world"])] + list(r["regions"].items()):
                 if len(s) >= (1 if c == "WW" else MIN_ITEMS):
@@ -113,6 +114,8 @@ def build(site=os.path.join(ROOT, "site", "data")):
         local = {}
         for kind in KINDS:
             r = ranking("%s-%s.json" % (m[1], kind))
+            if r:
+                data["asof"].setdefault(m[1], {})[kind] = r["updated"]
             for c, s in (r or {"regions": {}})["regions"].items():
                 if len(s) >= MIN_ITEMS:
                     local.setdefault(c, {})[kind] = to_index(s)

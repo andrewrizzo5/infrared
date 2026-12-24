@@ -18,7 +18,7 @@ Open http://localhost:8790.
 
 This fetches only what is due, saves after every step, and continues where it left off if stopped. Google limits how fast one connection can ask, so a full refresh is slow on purpose. If it reports that Google is limiting requests, leave it for a few hours.
 
-To update every night, run `./auto-update.sh on` (and `./auto-update.sh off` to stop). It collects from 8 PM and publishes everything together just before 8 AM. Leave the Mac plugged in with the lid open overnight.
+To update every night, run `./auto-update.sh on` (and `./auto-update.sh off` to stop). It collects from 8 PM and publishes everything together by 8 AM. Leave the Mac plugged in with the lid open overnight.
 
 ## Put it online for free
 
